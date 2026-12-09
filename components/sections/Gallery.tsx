@@ -5,6 +5,11 @@ import Image from "next/image";
 import ScrollReveal, { ParallaxDrift } from "../ui/ScrollReveal";
 import { SectionEyebrow } from "../ui/VintageOrnaments";
 
+const EXTRA_WA_PHOTOS = Array.from(
+  { length: 51 },
+  (_, i) => `/aset_gambar/meliviki${25 + i}.jpeg`
+);
+
 export const GALLERY_IMAGES = [
   "/aset_gambar/meliviki24.jpeg",
   "/aset_gambar/meliviki5.jpeg",
@@ -23,6 +28,7 @@ export const GALLERY_IMAGES = [
   "/aset_gambar/meliviki22.jpeg",
   "/aset_gambar/meliviki10.jpeg",
   "/aset_gambar/meliviki21.jpeg",
+  ...EXTRA_WA_PHOTOS,
 ];
 
 interface GalleryProps {
@@ -31,7 +37,9 @@ interface GalleryProps {
 
 export default function Gallery({ setSelectedImage }: GalleryProps) {
   const trackRef = useRef<HTMLDivElement | null>(null);
+  const [viewMode, setViewMode] = useState<"slide" | "grid">("slide");
   const [activeIdx, setActiveIdx] = useState(0);
+  const [gridLimit, setGridLimit] = useState(12);
 
   const total = GALLERY_IMAGES.length;
   const pad2 = (n: number) => String(n).padStart(2, "0");
@@ -61,6 +69,7 @@ export default function Gallery({ setSelectedImage }: GalleryProps) {
   };
 
   const progressPct = ((activeIdx + 1) / total) * 100;
+  const visibleGridImages = GALLERY_IMAGES.slice(0, gridLimit);
 
   return (
     <section
@@ -79,108 +88,234 @@ export default function Gallery({ setSelectedImage }: GalleryProps) {
             "radial-gradient(circle at 50% 24%, rgba(255,253,248,0.68) 0%, rgba(255,253,248,0) 62%)",
         }}
       />
-      <ScrollReveal direction="up" className="relative z-10 px-6 mb-7 text-center">
+
+      {/* Header & 2-Mode View Toggle (Geser / Grid) */}
+      <ScrollReveal direction="up" className="relative z-10 px-6 mb-6 text-center">
         <SectionEyebrow>Captured Moments</SectionEyebrow>
         <h2 className="font-cormorant text-[38px] font-normal text-[#5c1826] text-halo mt-1">
           Galeri
         </h2>
         <p className="font-cormorant italic text-[14.5px] text-[#556343] text-halo mt-0.5">
-          Geser atau ketuk foto untuk layar penuh
+          {total} momen berharga · Ketuk foto untuk layar penuh
         </p>
+
+        {/* Sleek Maroon & Olive Segmented Toggle */}
+        <div className="mt-4 inline-flex items-center p-1 rounded-full bg-[#fdfbf7]/92 border border-[#c6ccb8] shadow-xs">
+          <button
+            type="button"
+            onClick={() => setViewMode("slide")}
+            className={`inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full text-[11px] font-semibold tracking-[0.12em] uppercase transition-colors cursor-pointer ${
+              viewMode === "slide"
+                ? "bg-[#6e1f2e] text-[#fdf9f4] shadow-xs"
+                : "text-[#586644] hover:text-[#5c1826]"
+            }`}
+          >
+            <svg
+              className="w-3.5 h-3.5"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth={1.8}
+              viewBox="0 0 24 24"
+            >
+              <rect x="4" y="5" width="11" height="14" rx="2" />
+              <path strokeLinecap="round" d="M18.5 7v10" />
+            </svg>
+            Geser
+          </button>
+
+          <button
+            type="button"
+            onClick={() => setViewMode("grid")}
+            className={`inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full text-[11px] font-semibold tracking-[0.12em] uppercase transition-colors cursor-pointer ${
+              viewMode === "grid"
+                ? "bg-[#556440] text-[#fdf9f4] shadow-xs"
+                : "text-[#586644] hover:text-[#5c1826]"
+            }`}
+          >
+            <svg
+              className="w-3.5 h-3.5"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth={1.8}
+              viewBox="0 0 24 24"
+            >
+              <rect x="4" y="4" width="6.5" height="6.5" rx="1.2" />
+              <rect x="13.5" y="4" width="6.5" height="6.5" rx="1.2" />
+              <rect x="4" y="13.5" width="6.5" height="6.5" rx="1.2" />
+              <rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.2" />
+            </svg>
+            Grid
+          </button>
+        </div>
       </ScrollReveal>
 
-      <ParallaxDrift speed={-10} className="relative z-10 w-full">
-        {/* Floating Left Arrow */}
-        <button
-          type="button"
-          onClick={() => scrollToSlide(activeIdx - 1)}
-          aria-label="Foto sebelumnya"
-          className="absolute left-3 top-1/2 -translate-y-1/2 z-20 w-9 h-9 rounded-full bg-[#fdfbf7]/95 hover:bg-white border border-[#c6ccb8] shadow-[0_8px_20px_rgba(58,20,28,0.16)] text-[#5c1826] flex items-center justify-center transition-all cursor-pointer active:scale-95"
-        >
-          <svg
-            className="w-4 h-4"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth={2}
-            viewBox="0 0 24 24"
+      {/* MODE 1: HORIZONTAL SWIPEABLE PEEK CAROUSEL */}
+      {viewMode === "slide" ? (
+        <ParallaxDrift speed={-10} className="relative z-10 w-full">
+          {/* Floating Left Arrow */}
+          <button
+            type="button"
+            onClick={() => scrollToSlide(activeIdx - 1)}
+            aria-label="Foto sebelumnya"
+            className="absolute left-3 top-1/2 -translate-y-1/2 z-20 w-9 h-9 rounded-full bg-[#fdfbf7]/95 hover:bg-white border border-[#c6ccb8] shadow-[0_8px_20px_rgba(58,20,28,0.16)] text-[#5c1826] flex items-center justify-center transition-all cursor-pointer active:scale-95"
           >
-            <path
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              d="M15 19l-7-7 7-7"
-            />
-          </svg>
-        </button>
-
-        {/* Floating Right Arrow */}
-        <button
-          type="button"
-          onClick={() => scrollToSlide(activeIdx + 1)}
-          aria-label="Foto berikutnya"
-          className="absolute right-3 top-1/2 -translate-y-1/2 z-20 w-9 h-9 rounded-full bg-[#fdfbf7]/95 hover:bg-white border border-[#c6ccb8] shadow-[0_8px_20px_rgba(58,20,28,0.16)] text-[#5c1826] flex items-center justify-center transition-all cursor-pointer active:scale-95"
-        >
-          <svg
-            className="w-4 h-4"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth={2}
-            viewBox="0 0 24 24"
-          >
-            <path
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              d="M9 5l7 7-7 7"
-            />
-          </svg>
-        </button>
-
-        {/* Swipeable Horizontal Carousel Track */}
-        <div
-          ref={trackRef}
-          onScroll={handleScroll}
-          className="flex gap-3.5 px-6 overflow-x-auto snap-x snap-mandatory no-scrollbar pb-2"
-        >
-          {GALLERY_IMAGES.map((src, idx) => (
-            <button
-              key={src}
-              type="button"
-              onClick={() => setSelectedImage(idx)}
-              className="group relative flex-shrink-0 w-[72%] snap-center rounded-2xl p-2 bg-[#fffdfa]/96 border border-[#f2ece1] shadow-[0_10px_24px_rgba(58,20,28,0.14)] cursor-pointer focus:outline-none"
+            <svg
+              className="w-4 h-4"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth={2}
+              viewBox="0 0 24 24"
             >
-              <div className="relative w-full aspect-[3/4] rounded-xl overflow-hidden bg-[#ebe6dc]">
-                <Image
-                  src={src}
-                  alt={`Galeri Momen ${idx + 1}`}
-                  fill
-                  loading={idx < 2 ? "eager" : "lazy"}
-                  decoding="async"
-                  sizes="(max-width: 430px) 72vw, 310px"
-                  className="object-cover object-center photo-fineart"
-                />
-                <span className="absolute bottom-2.5 right-2.5 px-2.5 py-0.5 rounded-full bg-[#fdfbf7]/94 text-[9.5px] font-semibold tracking-[0.16em] text-[#5c1826]">
-                  {pad2(idx + 1)} / {pad2(total)}
-                </span>
-              </div>
-            </button>
-          ))}
-        </div>
+              <path
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                d="M15 19l-7-7 7-7"
+              />
+            </svg>
+          </button>
 
-        {/* Sleek Editorial Progress Indicator & Counter */}
-        <div className="mt-5 px-10 flex items-center justify-center gap-3">
-          <span className="text-[10px] font-semibold tracking-[0.18em] text-[#5c1826] tabular-nums">
-            {pad2(activeIdx + 1)}
-          </span>
-          <div className="flex-1 max-w-[160px] h-[3px] rounded-full bg-[#bfc8ad]/80 overflow-hidden">
-            <div
-              className="h-full rounded-full bg-[#6e1f2e] transition-all duration-300"
-              style={{ width: `${progressPct}%` }}
-            />
+          {/* Floating Right Arrow */}
+          <button
+            type="button"
+            onClick={() => scrollToSlide(activeIdx + 1)}
+            aria-label="Foto berikutnya"
+            className="absolute right-3 top-1/2 -translate-y-1/2 z-20 w-9 h-9 rounded-full bg-[#fdfbf7]/95 hover:bg-white border border-[#c6ccb8] shadow-[0_8px_20px_rgba(58,20,28,0.16)] text-[#5c1826] flex items-center justify-center transition-all cursor-pointer active:scale-95"
+          >
+            <svg
+              className="w-4 h-4"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth={2}
+              viewBox="0 0 24 24"
+            >
+              <path
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                d="M9 5l7 7-7 7"
+              />
+            </svg>
+          </button>
+
+          {/* Swipeable Horizontal Carousel Track */}
+          <div
+            ref={trackRef}
+            onScroll={handleScroll}
+            className="flex gap-3.5 px-6 overflow-x-auto snap-x snap-mandatory no-scrollbar pb-2"
+          >
+            {GALLERY_IMAGES.map((src, idx) => (
+              <button
+                key={src}
+                type="button"
+                onClick={() => setSelectedImage(idx)}
+                className="group relative flex-shrink-0 w-[72%] snap-center rounded-2xl p-2 bg-[#fffdfa]/96 border border-[#f2ece1] shadow-[0_10px_24px_rgba(58,20,28,0.14)] cursor-pointer focus:outline-none"
+              >
+                <div className="relative w-full aspect-[3/4] rounded-xl overflow-hidden bg-[#ebe6dc]">
+                  <Image
+                    src={src}
+                    alt={`Galeri Momen ${idx + 1}`}
+                    fill
+                    loading={idx < 2 ? "eager" : "lazy"}
+                    decoding="async"
+                    sizes="(max-width: 430px) 72vw, 310px"
+                    className="object-cover object-center photo-fineart"
+                  />
+                  <span className="absolute bottom-2.5 right-2.5 px-2.5 py-0.5 rounded-full bg-[#fdfbf7]/94 text-[9.5px] font-semibold tracking-[0.16em] text-[#5c1826]">
+                    {pad2(idx + 1)} / {pad2(total)}
+                  </span>
+                </div>
+              </button>
+            ))}
           </div>
-          <span className="text-[10px] font-medium tracking-[0.18em] text-[#596645] tabular-nums">
-            {pad2(total)}
-          </span>
+
+          {/* Sleek Editorial Progress Indicator & Counter */}
+          <div className="mt-5 px-10 flex items-center justify-center gap-3">
+            <span className="text-[10px] font-semibold tracking-[0.18em] text-[#5c1826] tabular-nums">
+              {pad2(activeIdx + 1)}
+            </span>
+            <div className="flex-1 max-w-[160px] h-[3px] rounded-full bg-[#bfc8ad]/80 overflow-hidden">
+              <div
+                className="h-full rounded-full bg-[#6e1f2e] transition-all duration-300"
+                style={{ width: `${progressPct}%` }}
+              />
+            </div>
+            <span className="text-[10px] font-medium tracking-[0.18em] text-[#596645] tabular-nums">
+              {pad2(total)}
+            </span>
+          </div>
+        </ParallaxDrift>
+      ) : (
+        /* MODE 2: EDITORIAL BENTO 2-COLUMN GRID WITH PROGRESSIVE LOADING */
+        <div className="relative z-10 px-4 animate-fadeIn">
+          <div className="grid grid-cols-2 gap-2.5">
+            {visibleGridImages.map((src, idx) => {
+              const isHero = idx % 5 === 0;
+              return (
+                <button
+                  key={src}
+                  type="button"
+                  onClick={() => setSelectedImage(idx)}
+                  className={`group relative rounded-2xl p-1.5 bg-[#fffdfa]/96 border border-[#f2ece1] shadow-[0_8px_20px_rgba(58,20,28,0.12)] cursor-pointer focus:outline-none ${
+                    isHero ? "col-span-2" : "col-span-1"
+                  }`}
+                >
+                  <div
+                    className={`relative w-full rounded-xl overflow-hidden bg-[#ebe6dc] ${
+                      isHero ? "aspect-[16/11]" : "aspect-[3/4]"
+                    }`}
+                  >
+                    <Image
+                      src={src}
+                      alt={`Galeri Momen ${idx + 1}`}
+                      fill
+                      loading={idx < 4 ? "eager" : "lazy"}
+                      decoding="async"
+                      sizes={
+                        isHero
+                          ? "(max-width: 430px) 92vw, 395px"
+                          : "(max-width: 430px) 45vw, 195px"
+                      }
+                      className="object-cover object-center photo-fineart"
+                    />
+                    <span className="absolute bottom-2 right-2 px-2 py-0.5 rounded-full bg-[#fdfbf7]/92 text-[9px] font-semibold tracking-[0.12em] text-[#5c1826]">
+                      {pad2(idx + 1)}
+                    </span>
+                  </div>
+                </button>
+              );
+            })}
+          </div>
+
+          {/* Progressive Load More / Collapse Controls (keeps mobile RAM low!) */}
+          <div className="mt-5 flex flex-wrap items-center justify-center gap-2.5">
+            {gridLimit < total ? (
+              <>
+                <button
+                  type="button"
+                  onClick={() => setGridLimit((prev) => Math.min(total, prev + 12))}
+                  className="px-5 py-2.5 rounded-full hydrangea-btn-primary text-[10.5px] font-semibold tracking-[0.16em] uppercase cursor-pointer"
+                >
+                  Muat 12 Foto Lagi ({total - gridLimit} tersisa)
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setGridLimit(total)}
+                  className="px-4 py-2.5 rounded-full hydrangea-btn text-[10.5px] font-semibold tracking-[0.14em] uppercase cursor-pointer"
+                >
+                  Semua ({total})
+                </button>
+              </>
+            ) : (
+              <button
+                type="button"
+                onClick={() => setGridLimit(12)}
+                className="px-5 py-2 rounded-full hydrangea-btn text-[10.5px] font-semibold tracking-[0.16em] uppercase cursor-pointer"
+              >
+                Ringkas Grid
+              </button>
+            )}
+          </div>
         </div>
-      </ParallaxDrift>
+      )}
     </section>
   );
 }

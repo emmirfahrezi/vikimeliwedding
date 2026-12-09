@@ -10,6 +10,11 @@ interface LightboxModalProps {
   galleryImages: string[];
 }
 
+/**
+ * Memory-safe swipeable fullscreen lightbox:
+ * Only mounts <Image> for active slide and immediate neighbors (max 3 decoded images at once),
+ * so even 68+ gallery photos run smoothly on low-end mobile phones.
+ */
 export default function LightboxModal({
   selectedImage,
   setSelectedImage,
@@ -43,8 +48,11 @@ export default function LightboxModal({
   if (selectedImage === null) return null;
 
   const currentIndex = selectedImage;
-  const goPrev = () => setSelectedImage((currentIndex - 1 + total) % total);
-  const goNext = () => setSelectedImage((currentIndex + 1) % total);
+  const prevIndex = (currentIndex - 1 + total) % total;
+  const nextIndex = (currentIndex + 1) % total;
+
+  const goPrev = () => setSelectedImage(prevIndex);
+  const goNext = () => setSelectedImage(nextIndex);
 
   const handleTouchStart = (e: React.TouchEvent) => {
     touchStartX.current = e.touches[0].clientX;
@@ -63,6 +71,8 @@ export default function LightboxModal({
     setIsSwiping(false);
     touchStartX.current = null;
   };
+
+  const progressPct = ((currentIndex + 1) / total) * 100;
 
   return (
     <div
@@ -92,9 +102,9 @@ export default function LightboxModal({
         </button>
       </div>
 
-      {/* Swipeable Image Track */}
+      {/* Virtualized 3-Slide Swipeable Stage (Prev / Current / Next) */}
       <div
-        className="relative flex-1 overflow-hidden flex items-center"
+        className="relative flex-1 overflow-hidden flex items-center justify-center"
         onTouchStart={handleTouchStart}
         onTouchMove={handleTouchMove}
         onTouchEnd={handleTouchEnd}
@@ -102,23 +112,23 @@ export default function LightboxModal({
       >
         <div
           className={`flex w-full h-full items-center ${
-            isSwiping ? "" : "transition-transform duration-300 ease-out"
+            isSwiping ? "" : "transition-transform duration-250 ease-out"
           }`}
           style={{
-            transform: `translateX(calc(-${currentIndex * 100}% + ${touchDelta}px))`,
+            transform: `translate3d(calc(-100% + ${touchDelta}px), 0, 0)`,
           }}
         >
-          {galleryImages.map((imgSrc, idx) => (
+          {[prevIndex, currentIndex, nextIndex].map((idx, slot) => (
             <div
-              key={imgSrc}
+              key={`${slot}-${idx}`}
               className="relative w-full h-full flex-shrink-0 flex items-center justify-center p-4 sm:p-8"
             >
               <div className="relative w-full max-w-[380px] aspect-[3/4] rounded-2xl overflow-hidden border border-[#c4a975]/35 shadow-2xl bg-[#3d1720]">
                 <Image
-                  src={imgSrc}
+                  src={galleryImages[idx]}
                   alt={`Galeri Momen ${idx + 1}`}
                   fill
-                  priority={Math.abs(idx - currentIndex) <= 1}
+                  priority={slot === 1}
                   sizes="(max-width: 430px) 92vw, 380px"
                   className="object-cover"
                 />
@@ -132,7 +142,7 @@ export default function LightboxModal({
           type="button"
           onClick={goPrev}
           aria-label="Foto sebelumnya"
-          className="absolute left-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-[#4c1722]/80 hover:bg-[#6e1f2e] border border-[#c4a975]/35 text-white flex items-center justify-center transition-colors cursor-pointer"
+          className="absolute left-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-[#4c1722]/85 hover:bg-[#6e1f2e] border border-[#c4a975]/35 text-white flex items-center justify-center transition-colors cursor-pointer"
         >
           <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.8} d="M15 19l-7-7 7-7" />
@@ -142,7 +152,7 @@ export default function LightboxModal({
           type="button"
           onClick={goNext}
           aria-label="Foto berikutnya"
-          className="absolute right-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-[#4c1722]/80 hover:bg-[#6e1f2e] border border-[#c4a975]/35 text-white flex items-center justify-center transition-colors cursor-pointer"
+          className="absolute right-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-[#4c1722]/85 hover:bg-[#6e1f2e] border border-[#c4a975]/35 text-white flex items-center justify-center transition-colors cursor-pointer"
         >
           <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.8} d="M9 5l7 7-7 7" />
@@ -150,25 +160,16 @@ export default function LightboxModal({
         </button>
       </div>
 
-      {/* Bottom Dot Indicators */}
+      {/* Bottom Progress Bar & Hint */}
       <div
-        className="flex flex-col items-center gap-2.5 pb-6 pt-3 px-4"
+        className="flex flex-col items-center gap-2.5 pb-6 pt-3 px-6"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="flex items-center gap-2">
-          {galleryImages.map((_, idx) => (
-            <button
-              key={idx}
-              type="button"
-              onClick={() => setSelectedImage(idx)}
-              aria-label={`Pilih foto ${idx + 1}`}
-              className={`h-1.5 rounded-full transition-all cursor-pointer ${
-                idx === currentIndex
-                  ? "w-6 bg-[#c4a975]"
-                  : "w-1.5 bg-white/35 hover:bg-white/65"
-              }`}
-            />
-          ))}
+        <div className="w-full max-w-[220px] h-1 rounded-full bg-white/20 overflow-hidden">
+          <div
+            className="h-full rounded-full bg-[#c4a975] transition-all duration-250"
+            style={{ width: `${progressPct}%` }}
+          />
         </div>
         <p className="text-[10px] tracking-[0.18em] uppercase text-[#c7cca8]/85">
           Geser layar atau tekan panah
