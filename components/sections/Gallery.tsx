@@ -37,6 +37,15 @@ export function isLandscapeGalleryPhoto(src: string): boolean {
   return LANDSCAPE_GALLERY_SET.has(src);
 }
 
+const GALLERY_PHOTO_POSITIONS: Record<string, string> = {
+  "/aset_gambar/meliviki51.jpeg": "50% 100%",
+  "/aset_gambar/meliviki18.jpeg": "50% 100%",
+};
+
+export function getGalleryPhotoPosition(src: string): string {
+  return GALLERY_PHOTO_POSITIONS[src] || "50% 50%";
+}
+
 export const GALLERY_IMAGES = [
   "/aset_gambar/meliviki24.jpeg",
   "/aset_gambar/meliviki18.jpeg",
@@ -267,7 +276,8 @@ export default function Gallery({ setSelectedImage }: GalleryProps) {
                           ? "(max-width: 430px) 86vw, 370px"
                           : "(max-width: 430px) 72vw, 310px"
                       }
-                      className="object-cover object-center photo-fineart"
+                      className="object-cover photo-fineart"
+                      style={{ objectPosition: getGalleryPhotoPosition(src) }}
                     />
                     <span className="absolute bottom-2.5 right-2.5 px-2.5 py-0.5 rounded-full bg-[#fdfbf7]/94 text-[9.5px] font-semibold tracking-[0.16em] text-[#5c1826]">
                       {pad2(idx + 1)} / {pad2(total)}
@@ -326,7 +336,8 @@ export default function Gallery({ setSelectedImage }: GalleryProps) {
                           ? "(max-width: 430px) 92vw, 395px"
                           : "(max-width: 430px) 45vw, 195px"
                       }
-                      className="object-cover object-center photo-fineart"
+                      className="object-cover photo-fineart"
+                      style={{ objectPosition: getGalleryPhotoPosition(src) }}
                     />
                     <span className="absolute bottom-2 right-2 px-2 py-0.5 rounded-full bg-[#fdfbf7]/92 text-[9px] font-semibold tracking-[0.12em] text-[#5c1826]">
                       {pad2(idx + 1)}

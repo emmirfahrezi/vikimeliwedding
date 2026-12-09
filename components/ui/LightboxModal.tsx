@@ -3,7 +3,10 @@
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { WEDDING_DATA } from "../../utils/weddingData";
-import { isLandscapeGalleryPhoto } from "../sections/Gallery";
+import {
+  getGalleryPhotoPosition,
+  isLandscapeGalleryPhoto,
+} from "../sections/Gallery";
 
 interface LightboxModalProps {
   selectedImage: number | null;
@@ -146,6 +149,7 @@ export default function LightboxModal({
                         : "(max-width: 430px) 92vw, 380px"
                     }
                     className="object-cover"
+                    style={{ objectPosition: getGalleryPhotoPosition(src) }}
                   />
                 </div>
               </div>
