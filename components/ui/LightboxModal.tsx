@@ -128,6 +128,7 @@ export default function LightboxModal({
                   src={galleryImages[idx]}
                   alt={`Galeri Momen ${idx + 1}`}
                   fill
+                  unoptimized
                   priority={slot === 1}
                   sizes="(max-width: 430px) 92vw, 380px"
                   className="object-cover"

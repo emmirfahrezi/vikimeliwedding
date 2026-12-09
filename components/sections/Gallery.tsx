@@ -219,6 +219,7 @@ export default function Gallery({ setSelectedImage }: GalleryProps) {
                     src={src}
                     alt={`Galeri Momen ${idx + 1}`}
                     fill
+                    unoptimized
                     loading={idx < 2 ? "eager" : "lazy"}
                     decoding="async"
                     sizes="(max-width: 430px) 72vw, 310px"
@@ -272,6 +273,7 @@ export default function Gallery({ setSelectedImage }: GalleryProps) {
                       src={src}
                       alt={`Galeri Momen ${idx + 1}`}
                       fill
+                      unoptimized
                       loading={idx < 4 ? "eager" : "lazy"}
                       decoding="async"
                       sizes={
