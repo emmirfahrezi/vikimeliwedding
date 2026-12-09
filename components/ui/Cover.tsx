@@ -31,7 +31,7 @@ export default function Cover({
           : "translate-y-0 opacity-100"
       }`}
     >
-      <div className="relative w-full max-w-[430px] h-dvh overflow-hidden bg-[#eef4fa] shadow-[0_20px_70px_rgba(24,42,66,0.24)] flex flex-col items-center justify-between text-center">
+      <div className="relative w-full max-w-[430px] h-dvh overflow-hidden bg-[#f8f4ec] shadow-[0_20px_70px_rgba(62,20,29,0.26)] flex flex-col items-center justify-between text-center">
         {/* Full-Bleed Couple Photograph with Slow Subtle Ken Burns Zoom */}
         <div
           className="absolute inset-0 pointer-events-none overflow-hidden"
@@ -49,12 +49,12 @@ export default function Cover({
             />
           </div>
 
-          {/* Clean Editorial Top & Bottom Soft Mist Vignette */}
+          {/* Clean Editorial Top & Bottom Soft Warm Ivory Mist Vignette */}
           <div
             className="absolute inset-0 pointer-events-none"
             style={{
               background:
-                "linear-gradient(180deg, rgba(18,32,48,0.34) 0%, rgba(18,32,48,0.06) 18%, rgba(255,255,255,0) 46%, rgba(240,246,252,0.72) 72%, rgba(242,247,253,0.96) 88%, rgba(242,247,253,1) 100%)",
+                "linear-gradient(180deg, rgba(46,16,23,0.34) 0%, rgba(46,16,23,0.06) 18%, rgba(255,255,255,0) 46%, rgba(249,245,237,0.74) 72%, rgba(250,246,239,0.96) 88%, rgba(250,246,239,1) 100%)",
             }}
           />
         </div>
@@ -85,36 +85,36 @@ export default function Cover({
           style={{ zIndex: 10 }}
         >
           <h1
-            className="font-pinyon text-[#1f344d]"
+            className="font-pinyon text-[#5a1725]"
             style={{ fontSize: "58px", lineHeight: 0.98 }}
           >
             {WEDDING_DATA.bride.nickname}{" "}
-            <span className="text-[#6d94be]" style={{ fontSize: "34px" }}>
+            <span className="text-[#697752]" style={{ fontSize: "34px" }}>
               &amp;
             </span>{" "}
             {WEDDING_DATA.groom.nickname}
           </h1>
 
           <p
-            className="mt-1.5 text-[#496480] font-medium uppercase"
+            className="mt-1.5 text-[#546141] font-medium uppercase"
             style={{ fontSize: "10.5px", letterSpacing: "0.3em" }}
           >
             {WEDDING_DATA.shortDate}
           </p>
 
-          {/* Subtle Minimal Hairline */}
+          {/* Subtle Minimal Olive-Champagne Hairline */}
           <span
             aria-hidden="true"
-            className="block w-8 h-[1px] bg-[#9cb9d8] my-4"
+            className="block w-8 h-[1px] bg-[#95a17d] my-4"
           />
 
           <span
-            className="text-[#647f9c] uppercase font-medium"
+            className="text-[#6c7858] uppercase font-medium"
             style={{ fontSize: "9px", letterSpacing: "0.26em" }}
           >
             Kepada Yth.
           </span>
-          <p className="mt-0.5 font-cormorant text-[21px] font-medium text-[#1e334a] leading-snug max-w-[290px] truncate">
+          <p className="mt-0.5 font-cormorant text-[21px] font-medium text-[#4a1823] leading-snug max-w-[290px] truncate">
             {guestName === "Nama Tamu" ? "Bapak/Ibu/Saudara/i" : guestName}
           </p>
 

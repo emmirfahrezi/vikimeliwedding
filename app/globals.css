@@ -1,16 +1,16 @@
 @import "tailwindcss";
 
 :root {
-  --hydrangea-mist: #eef5fc;
-  --hydrangea-powder: #d5e6f6;
-  --hydrangea-sky: #9ec0e2;
-  --hydrangea-blue: #6590c2;
-  --hydrangea-navy: #243952;
-  --hydrangea-slate: #4f6780;
-  --hydrangea-muted: #7188a1;
-  --hydrangea-cream: #faf6ee;
-  --hydrangea-champagne: #c8b896;
-  --hydrangea-border: rgba(169, 198, 228, 0.55);
+  --theme-ivory: #faf6ef;
+  --theme-cream: #f4eee3;
+  --theme-olive-mist: #e5eadb;
+  --theme-olive: #5b6946;
+  --theme-olive-deep: #3d492e;
+  --theme-maroon-soft: #9e4b59;
+  --theme-maroon: #6e1f2e;
+  --theme-maroon-deep: #541622;
+  --theme-champagne: #c4a975;
+  --theme-ink: #381e23;
 }
 
 /* Typography Utilities */
@@ -32,36 +32,36 @@
   font-family: var(--font-cinzel), Georgia, serif;
 }
 
-/* Fine-Art Luminous Pearl Stationery Card (Zero heavy GPU backdrop-blur for 60fps mobile!) */
+/* Fine-Art Luminous Ivory Stationery Card (Zero heavy GPU backdrop-blur for 60fps mobile!) */
 .hydrangea-glass {
   position: relative;
   background: linear-gradient(
     165deg,
-    rgba(255, 255, 255, 0.94) 0%,
-    rgba(248, 251, 255, 0.9) 55%,
-    rgba(240, 247, 254, 0.88) 100%
+    rgba(255, 253, 249, 0.95) 0%,
+    rgba(250, 246, 239, 0.92) 58%,
+    rgba(244, 241, 233, 0.9) 100%
   );
-  border: 1px solid rgba(255, 255, 255, 0.95);
+  border: 1px solid rgba(255, 252, 246, 0.96);
   box-shadow:
-    0 10px 26px rgba(36, 57, 82, 0.08),
+    0 10px 26px rgba(68, 24, 34, 0.08),
     inset 0 1px 0 rgba(255, 255, 255, 0.98);
 }
 
-/* Subtle Inner Double-Hairline Stationery Border */
+/* Subtle Inner Double-Hairline Stationery Border (Olive-Champagne tint) */
 .stationery-inner {
   box-shadow:
-    0 10px 26px rgba(36, 57, 82, 0.08),
-    inset 0 0 0 1px rgba(173, 199, 226, 0.42);
+    0 10px 26px rgba(68, 24, 34, 0.08),
+    inset 0 0 0 1px rgba(176, 165, 134, 0.42);
 }
 
 .hydrangea-glass-soft {
   background: linear-gradient(
     180deg,
-    rgba(255, 255, 255, 0.88) 0%,
-    rgba(242, 248, 255, 0.82) 100%
+    rgba(255, 253, 249, 0.9) 0%,
+    rgba(246, 242, 234, 0.85) 100%
   );
-  border: 1px solid rgba(255, 255, 255, 0.85);
-  box-shadow: 0 6px 18px rgba(36, 57, 82, 0.06);
+  border: 1px solid rgba(215, 206, 186, 0.72);
+  box-shadow: 0 6px 18px rgba(68, 24, 34, 0.06);
 }
 
 /* Clean photo rendering — zero expensive CSS filter pass for 60fps mobile scroll */
@@ -69,22 +69,22 @@
   transform: translateZ(0);
 }
 
-/* Frosted Stationery Buttons */
+/* Secondary Stationery Button (Ivory with Maroon/Olive Trim) */
 .hydrangea-btn {
   background: linear-gradient(
     180deg,
-    rgba(255, 255, 255, 0.96) 0%,
-    rgba(239, 246, 253, 0.92) 100%
+    rgba(255, 253, 250, 0.98) 0%,
+    rgba(245, 241, 232, 0.94) 100%
   );
-  border: 1px solid rgba(154, 187, 222, 0.82);
-  color: #243952;
-  box-shadow: 0 4px 12px rgba(36, 57, 82, 0.08);
+  border: 1px solid rgba(139, 149, 118, 0.65);
+  color: #5c1a27;
+  box-shadow: 0 4px 12px rgba(68, 24, 34, 0.08);
   transition: transform 200ms ease, background-color 200ms ease, border-color 200ms ease;
 }
 
 .hydrangea-btn:hover {
   background: #ffffff;
-  border-color: #6590c2;
+  border-color: #6e1f2e;
   transform: translateY(-1px);
 }
 
@@ -92,11 +92,12 @@
   transform: scale(0.98);
 }
 
+/* Primary CTA Button (Rich Velvet Maroon) */
 .hydrangea-btn-primary {
-  background: linear-gradient(135deg, #27405d 0%, #3a5c83 55%, #4a729e 100%);
-  border: 1px solid rgba(196, 219, 242, 0.45);
-  color: #f7fbff;
-  box-shadow: 0 8px 20px rgba(36, 57, 82, 0.22);
+  background: linear-gradient(135deg, #571623 0%, #732131 55%, #84293b 100%);
+  border: 1px solid rgba(214, 189, 148, 0.45);
+  color: #fdf9f4;
+  box-shadow: 0 8px 20px rgba(84, 22, 34, 0.28);
   transition: transform 200ms ease, opacity 200ms ease;
 }
 
@@ -108,15 +109,15 @@
   transform: scale(0.98);
 }
 
-/* Lightweight Text Readability Halo (single cheap shadow pass) */
+/* Lightweight Warm Ivory Text Readability Halo */
 .text-halo {
-  text-shadow: 0 1px 10px rgba(246, 250, 255, 0.92);
+  text-shadow: 0 1px 10px rgba(250, 246, 239, 0.94);
 }
 
-/* Subtle Cotton Paper Grain (disabled extra radial compositing on narrow low-end screens) */
+/* Subtle Cotton Paper Grain */
 .fine-paper-grain {
   background-image: radial-gradient(
-    rgba(124, 158, 194, 0.07) 0.75px,
+    rgba(116, 128, 94, 0.08) 0.75px,
     transparent 0.75px
   );
   background-size: 28px 28px;
@@ -149,10 +150,10 @@
     opacity: 0;
   }
   15% {
-    opacity: 0.5;
+    opacity: 0.48;
   }
   85% {
-    opacity: 0.4;
+    opacity: 0.36;
   }
   100% {
     transform: translate3d(16px, 108vh, 0) rotate(220deg);
@@ -273,12 +274,12 @@
   width: 6px;
 }
 ::-webkit-scrollbar-track {
-  background: #e6eef7;
+  background: #ecece3;
 }
 ::-webkit-scrollbar-thumb {
-  background: #9bb8d6;
+  background: #8a9474;
   border-radius: 9999px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #6f96c2;
+  background: #6e1f2e;
 }

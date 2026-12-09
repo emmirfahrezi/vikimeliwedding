@@ -66,19 +66,19 @@ export default function LightboxModal({
 
   return (
     <div
-      className="fixed inset-0 z-50 bg-[#142233]/96 overscroll-none flex flex-col justify-between text-[#f2f7fc]"
+      className="fixed inset-0 z-50 bg-[#2b1016]/96 overscroll-none flex flex-col justify-between text-[#faf5ee]"
       onClick={() => setSelectedImage(null)}
     >
       {/* Top Bar */}
       <div
-        className="flex items-center justify-between px-5 py-4 border-b border-[#a7c6e4]/20"
+        className="flex items-center justify-between px-5 py-4 border-b border-[#c4a975]/25"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex flex-col">
-          <span className="font-pinyon text-3xl leading-none text-[#eaf3fc]">
+          <span className="font-pinyon text-3xl leading-none text-[#faf3e9]">
             {WEDDING_DATA.coupleShort}
           </span>
-          <span className="text-[10px] tracking-[0.22em] uppercase text-[#a6c2de] mt-1">
+          <span className="text-[10px] tracking-[0.22em] uppercase text-[#c7cca8] mt-1">
             {currentIndex + 1} / {total}
           </span>
         </div>
@@ -86,7 +86,7 @@ export default function LightboxModal({
           type="button"
           onClick={() => setSelectedImage(null)}
           aria-label="Tutup galeri"
-          className="w-9 h-9 rounded-full border border-[#a7c6e4]/40 bg-[#243952]/70 hover:bg-[#355375] text-white flex items-center justify-center text-xl leading-none transition-colors cursor-pointer"
+          className="w-9 h-9 rounded-full border border-[#c4a975]/45 bg-[#5a1a27]/80 hover:bg-[#752233] text-white flex items-center justify-center text-xl leading-none transition-colors cursor-pointer"
         >
           &times;
         </button>
@@ -113,7 +113,7 @@ export default function LightboxModal({
               key={imgSrc}
               className="relative w-full h-full flex-shrink-0 flex items-center justify-center p-4 sm:p-8"
             >
-              <div className="relative w-full max-w-[380px] aspect-[3/4] rounded-2xl overflow-hidden border border-white/25 shadow-2xl bg-[#1e3248]">
+              <div className="relative w-full max-w-[380px] aspect-[3/4] rounded-2xl overflow-hidden border border-[#c4a975]/35 shadow-2xl bg-[#3d1720]">
                 <Image
                   src={imgSrc}
                   alt={`Galeri Momen ${idx + 1}`}
@@ -132,7 +132,7 @@ export default function LightboxModal({
           type="button"
           onClick={goPrev}
           aria-label="Foto sebelumnya"
-          className="absolute left-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-[#1a2c40]/75 hover:bg-[#315072] border border-white/25 text-white flex items-center justify-center transition-colors cursor-pointer"
+          className="absolute left-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-[#4c1722]/80 hover:bg-[#6e1f2e] border border-[#c4a975]/35 text-white flex items-center justify-center transition-colors cursor-pointer"
         >
           <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.8} d="M15 19l-7-7 7-7" />
@@ -142,7 +142,7 @@ export default function LightboxModal({
           type="button"
           onClick={goNext}
           aria-label="Foto berikutnya"
-          className="absolute right-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-[#1a2c40]/75 hover:bg-[#315072] border border-white/25 text-white flex items-center justify-center transition-colors cursor-pointer"
+          className="absolute right-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-[#4c1722]/80 hover:bg-[#6e1f2e] border border-[#c4a975]/35 text-white flex items-center justify-center transition-colors cursor-pointer"
         >
           <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.8} d="M9 5l7 7-7 7" />
@@ -164,13 +164,13 @@ export default function LightboxModal({
               aria-label={`Pilih foto ${idx + 1}`}
               className={`h-1.5 rounded-full transition-all cursor-pointer ${
                 idx === currentIndex
-                  ? "w-6 bg-[#9cc3e8]"
+                  ? "w-6 bg-[#c4a975]"
                   : "w-1.5 bg-white/35 hover:bg-white/65"
               }`}
             />
           ))}
         </div>
-        <p className="text-[10px] tracking-[0.18em] uppercase text-[#a6c2de]/80">
+        <p className="text-[10px] tracking-[0.18em] uppercase text-[#c7cca8]/85">
           Geser layar atau tekan panah
         </p>
       </div>

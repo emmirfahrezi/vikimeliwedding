@@ -79,7 +79,7 @@ export default function BackgroundVideo() {
       {/* FIXED BACK SCENIC LAYER (Z-0): Lake Como Sky, Mountains, Marble Gazebo, Shimmering Water */}
       <div
         aria-hidden="true"
-        className="fixed top-0 bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[430px] z-0 overflow-hidden pointer-events-none bg-[#eaf3fc]"
+        className="fixed top-0 bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[430px] z-0 overflow-hidden pointer-events-none bg-[#f7f4ec]"
         style={{ contain: "strict" }}
       >
         <div
@@ -108,7 +108,7 @@ export default function BackgroundVideo() {
                 height: `${Math.round(p.size * 0.72)}px`,
                 animation: `petalFloat ${p.duration} linear ${p.delay} infinite`,
               }}
-              className="absolute -top-6 rounded-tl-full rounded-br-full bg-[#b7d4f2]/70"
+              className="absolute -top-6 rounded-tl-full rounded-br-full bg-[#c98b95]/55"
             />
           ))}
         </div>

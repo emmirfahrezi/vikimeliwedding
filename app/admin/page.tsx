@@ -717,19 +717,19 @@ export default function AdminDashboard() {
   // ============================================================================
   if (!isAuthenticated) {
     return (
-      <div className="min-h-dvh w-full bg-[#eef4fb] text-[#243952] flex items-center justify-center p-5 font-montserrat">
+      <div className="min-h-dvh w-full bg-[#f6f3ec] text-[#4a1822] flex items-center justify-center p-5 font-montserrat">
         <div
-          className={`w-full max-w-[360px] rounded-3xl bg-[#ffffff] border border-[#bdd4eb] p-7 shadow-[0_20px_50px_rgba(75,57,42,0.12)] text-center ${
+          className={`w-full max-w-[360px] rounded-3xl bg-[#ffffff] border border-[#c9d0bc] p-7 shadow-[0_20px_50px_rgba(75,57,42,0.12)] text-center ${
             isShaking ? "animate-shake" : ""
           }`}
         >
-          <div className="w-14 h-14 mx-auto rounded-full bg-[#345478] text-[#f7fbff] font-cinzel text-sm tracking-widest flex items-center justify-center border-2 border-[#6993c4] shadow-md mb-4">
+          <div className="w-14 h-14 mx-auto rounded-full bg-[#6e1f2e] text-[#fdfbf7] font-cinzel text-sm tracking-widest flex items-center justify-center border-2 border-[#6e1f2e] shadow-md mb-4">
             {WEDDING_DATA.coupleInitials}
           </div>
-          <h1 className="font-cinzel text-xl tracking-[0.14em] text-[#29425e]">
+          <h1 className="font-cinzel text-xl tracking-[0.14em] text-[#4d141f]">
             ADMIN DASHBOARD
           </h1>
-          <p className="text-xs text-[#6a839e] mt-1">
+          <p className="text-xs text-[#636f51] mt-1">
             Undangan {WEDDING_DATA.coupleShort}
           </p>
 
@@ -740,13 +740,13 @@ export default function AdminDashboard() {
                 key={idx}
                 className={`w-11 h-12 rounded-xl border-2 flex items-center justify-center transition-all ${
                   pin.length > idx
-                    ? "border-[#6993c4] bg-[#e6f0fa] shadow-inner"
-                    : "border-[#bdd4eb] bg-[#f2f7fd]"
+                    ? "border-[#6e1f2e] bg-[#eef1e6] shadow-inner"
+                    : "border-[#c9d0bc] bg-[#f8f5ee]"
                 }`}
               >
                 <span
                   className={`w-3 h-3 rounded-full transition-transform ${
-                    pin.length > idx ? "bg-[#345478] scale-100" : "bg-transparent scale-0"
+                    pin.length > idx ? "bg-[#6e1f2e] scale-100" : "bg-transparent scale-0"
                   }`}
                 />
               </div>
@@ -766,7 +766,7 @@ export default function AdminDashboard() {
                 key={num}
                 type="button"
                 onClick={() => handleKeypadPress(num)}
-                className="h-12 rounded-xl bg-[#eef4fb] hover:bg-[#ddeaf7] border border-[#bdd4eb] font-semibold text-base text-[#243952] active:scale-95 transition-all cursor-pointer"
+                className="h-12 rounded-xl bg-[#f6f3ec] hover:bg-[#e4e8da] border border-[#c9d0bc] font-semibold text-base text-[#4a1822] active:scale-95 transition-all cursor-pointer"
               >
                 {num}
               </button>
@@ -774,21 +774,21 @@ export default function AdminDashboard() {
             <button
               type="button"
               onClick={handleKeypadClear}
-              className="h-12 rounded-xl bg-[#e5effa] hover:bg-[#d0e1f2] border border-[#bdd4eb] text-xs font-semibold text-[#345478] active:scale-95 cursor-pointer"
+              className="h-12 rounded-xl bg-[#ebefe3] hover:bg-[#d8ddcd] border border-[#c9d0bc] text-xs font-semibold text-[#6e1f2e] active:scale-95 cursor-pointer"
             >
               C
             </button>
             <button
               type="button"
               onClick={() => handleKeypadPress("0")}
-              className="h-12 rounded-xl bg-[#eef4fb] hover:bg-[#ddeaf7] border border-[#bdd4eb] font-semibold text-base text-[#243952] active:scale-95 cursor-pointer"
+              className="h-12 rounded-xl bg-[#f6f3ec] hover:bg-[#e4e8da] border border-[#c9d0bc] font-semibold text-base text-[#4a1822] active:scale-95 cursor-pointer"
             >
               0
             </button>
             <button
               type="button"
               onClick={handleKeypadBackspace}
-              className="h-12 rounded-xl bg-[#e5effa] hover:bg-[#d0e1f2] border border-[#bdd4eb] text-sm font-semibold text-[#345478] active:scale-95 cursor-pointer"
+              className="h-12 rounded-xl bg-[#ebefe3] hover:bg-[#d8ddcd] border border-[#c9d0bc] text-sm font-semibold text-[#6e1f2e] active:scale-95 cursor-pointer"
             >
               ⌫
             </button>
@@ -796,7 +796,7 @@ export default function AdminDashboard() {
 
           <Link
             href="/"
-            className="inline-block mt-6 text-[11px] uppercase tracking-[0.16em] text-[#6a839e] hover:text-[#29425e]"
+            className="inline-block mt-6 text-[11px] uppercase tracking-[0.16em] text-[#636f51] hover:text-[#4d141f]"
           >
             &larr; Kembali ke Undangan
           </Link>
@@ -809,14 +809,14 @@ export default function AdminDashboard() {
   // AUTHENTICATED ADMIN DASHBOARD
   // ============================================================================
   return (
-    <div className="min-h-dvh w-full bg-[#eef4fb] text-[#243952] font-montserrat pb-16">
+    <div className="min-h-dvh w-full bg-[#f6f3ec] text-[#4a1822] font-montserrat pb-16">
       {/* Toasts */}
       {(actionError || actionSuccess) && (
         <div
           className={`fixed top-4 left-1/2 -translate-x-1/2 z-[100] px-5 py-3 rounded-full shadow-xl border text-xs font-medium flex items-center gap-3 w-[92%] max-w-[440px] animate-fadeIn ${
             actionError
               ? "bg-rose-900 text-rose-50 border-rose-400/40"
-              : "bg-[#243952] text-[#f7fbff] border-[#6993c4]/50"
+              : "bg-[#4a1822] text-[#fdfbf7] border-[#6e1f2e]/50"
           }`}
         >
           <span className="flex-1">{actionError || actionSuccess}</span>
@@ -834,17 +834,17 @@ export default function AdminDashboard() {
       )}
 
       {/* Header Bar */}
-      <header className="sticky top-0 z-30 bg-[#ffffff]/95 backdrop-blur-md border-b border-[#bdd4eb]">
+      <header className="sticky top-0 z-30 bg-[#ffffff]/95 backdrop-blur-md border-b border-[#c9d0bc]">
         <div className="max-w-6xl mx-auto px-4 py-3.5 flex items-center justify-between gap-3">
           <div className="flex items-center gap-3">
-            <div className="w-9 h-9 rounded-full bg-[#345478] text-[#f7fbff] font-cinzel text-xs flex items-center justify-center border border-[#6993c4]">
+            <div className="w-9 h-9 rounded-full bg-[#6e1f2e] text-[#fdfbf7] font-cinzel text-xs flex items-center justify-center border border-[#6e1f2e]">
               {WEDDING_DATA.coupleInitials}
             </div>
             <div>
-              <h1 className="font-cinzel text-sm sm:text-base font-semibold tracking-wider text-[#29425e]">
+              <h1 className="font-cinzel text-sm sm:text-base font-semibold tracking-wider text-[#4d141f]">
                 {WEDDING_DATA.coupleShort}
               </h1>
-              <p className="text-[10px] uppercase tracking-[0.18em] text-[#6a839e]">
+              <p className="text-[10px] uppercase tracking-[0.18em] text-[#636f51]">
                 Dashboard Admin
               </p>
             </div>
@@ -854,14 +854,14 @@ export default function AdminDashboard() {
             <Link
               href="/"
               target="_blank"
-              className="px-3.5 py-1.5 rounded-full bg-[#e5effa] hover:bg-[#d0e1f2] border border-[#bdd4eb] text-[11px] font-medium text-[#29425e] transition-colors"
+              className="px-3.5 py-1.5 rounded-full bg-[#ebefe3] hover:bg-[#d8ddcd] border border-[#c9d0bc] text-[11px] font-medium text-[#4d141f] transition-colors"
             >
               Lihat Web
             </Link>
             <button
               type="button"
               onClick={handleLogout}
-              className="px-3.5 py-1.5 rounded-full bg-[#345478] hover:bg-[#29425e] text-[11px] font-medium text-[#f7fbff] transition-colors cursor-pointer"
+              className="px-3.5 py-1.5 rounded-full bg-[#6e1f2e] hover:bg-[#4d141f] text-[11px] font-medium text-[#fdfbf7] transition-colors cursor-pointer"
             >
               Keluar
             </button>
@@ -882,19 +882,19 @@ export default function AdminDashboard() {
         {/* Dual-Group Statistics */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           {/* Group 1: Pengiriman Undangan */}
-          <div className="rounded-2xl bg-[#ffffff] border border-[#bdd4eb] p-4 shadow-xs">
+          <div className="rounded-2xl bg-[#ffffff] border border-[#c9d0bc] p-4 shadow-xs">
             <div className="flex items-center justify-between mb-3">
-              <h2 className="text-xs font-semibold uppercase tracking-[0.14em] text-[#2c4969]">
+              <h2 className="text-xs font-semibold uppercase tracking-[0.14em] text-[#5a1724]">
                 Pengiriman Undangan
               </h2>
-              <span className="text-[11px] font-semibold text-[#345478] bg-[#e5effa] px-2.5 py-0.5 rounded-full">
+              <span className="text-[11px] font-semibold text-[#6e1f2e] bg-[#ebefe3] px-2.5 py-0.5 rounded-full">
                 {sentCount} dari {totalGuests} ({sentPercent}%)
               </span>
             </div>
             <div className="grid grid-cols-3 gap-2.5 text-center">
-              <div className="rounded-xl bg-[#f2f7fd] border border-[#d0e1f2] p-3">
-                <p className="text-xl font-bold text-[#243952]">{totalGuests}</p>
-                <p className="text-[10px] uppercase tracking-wider text-[#6a839e] mt-0.5">
+              <div className="rounded-xl bg-[#f8f5ee] border border-[#d8ddcd] p-3">
+                <p className="text-xl font-bold text-[#4a1822]">{totalGuests}</p>
+                <p className="text-[10px] uppercase tracking-wider text-[#636f51] mt-0.5">
                   Total Tamu
                 </p>
               </div>
@@ -904,9 +904,9 @@ export default function AdminDashboard() {
                   Sudah Kirim
                 </p>
               </div>
-              <div className="rounded-xl bg-[#ebf2fa] border border-[#bdd4eb] p-3">
-                <p className="text-xl font-bold text-[#345478]">{unsentCount}</p>
-                <p className="text-[10px] uppercase tracking-wider text-[#6a839e] mt-0.5">
+              <div className="rounded-xl bg-[#f1f3ea] border border-[#c9d0bc] p-3">
+                <p className="text-xl font-bold text-[#6e1f2e]">{unsentCount}</p>
+                <p className="text-[10px] uppercase tracking-wider text-[#636f51] mt-0.5">
                   Belum Kirim
                 </p>
               </div>
@@ -914,19 +914,19 @@ export default function AdminDashboard() {
           </div>
 
           {/* Group 2: Konfirmasi RSVP */}
-          <div className="rounded-2xl bg-[#ffffff] border border-[#bdd4eb] p-4 shadow-xs">
+          <div className="rounded-2xl bg-[#ffffff] border border-[#c9d0bc] p-4 shadow-xs">
             <div className="flex items-center justify-between mb-3">
-              <h2 className="text-xs font-semibold uppercase tracking-[0.14em] text-[#2c4969]">
+              <h2 className="text-xs font-semibold uppercase tracking-[0.14em] text-[#5a1724]">
                 Konfirmasi RSVP
               </h2>
-              <span className="text-[11px] font-medium text-[#345478]">
+              <span className="text-[11px] font-medium text-[#6e1f2e]">
                 {attendingRows.length} Hadir &bull; {notAttendingCount} Batal
               </span>
             </div>
             <div className="grid grid-cols-3 gap-2.5 text-center">
-              <div className="rounded-xl bg-[#f2f7fd] border border-[#d0e1f2] p-3">
-                <p className="text-xl font-bold text-[#243952]">{totalRsvps}</p>
-                <p className="text-[10px] uppercase tracking-wider text-[#6a839e] mt-0.5">
+              <div className="rounded-xl bg-[#f8f5ee] border border-[#d8ddcd] p-3">
+                <p className="text-xl font-bold text-[#4a1822]">{totalRsvps}</p>
+                <p className="text-[10px] uppercase tracking-wider text-[#636f51] mt-0.5">
                   Total RSVP
                 </p>
               </div>
@@ -951,15 +951,15 @@ export default function AdminDashboard() {
         </div>
 
         {/* Mobile Sticky Tab Switcher (< lg) */}
-        <div className="lg:hidden sticky top-[61px] z-20 bg-[#eef4fb]/95 py-2 backdrop-blur-sm">
-          <div className="grid grid-cols-2 gap-2 p-1 rounded-xl bg-[#ddeaf7] border border-[#bdd4eb]">
+        <div className="lg:hidden sticky top-[61px] z-20 bg-[#f6f3ec]/95 py-2 backdrop-blur-sm">
+          <div className="grid grid-cols-2 gap-2 p-1 rounded-xl bg-[#e4e8da] border border-[#c9d0bc]">
             <button
               type="button"
               onClick={() => setActiveTab("guests")}
               className={`py-2 rounded-lg text-xs font-semibold transition-all cursor-pointer ${
                 activeTab === "guests"
-                  ? "bg-[#345478] text-[#f7fbff] shadow-sm"
-                  : "text-[#2c4969]"
+                  ? "bg-[#6e1f2e] text-[#fdfbf7] shadow-sm"
+                  : "text-[#5a1724]"
               }`}
             >
               Kelola Tamu ({totalGuests})
@@ -969,8 +969,8 @@ export default function AdminDashboard() {
               onClick={() => setActiveTab("rsvp")}
               className={`py-2 rounded-lg text-xs font-semibold transition-all cursor-pointer ${
                 activeTab === "rsvp"
-                  ? "bg-[#345478] text-[#f7fbff] shadow-sm"
-                  : "text-[#2c4969]"
+                  ? "bg-[#6e1f2e] text-[#fdfbf7] shadow-sm"
+                  : "text-[#5a1724]"
               }`}
             >
               Respon RSVP ({totalRsvps})
@@ -982,12 +982,12 @@ export default function AdminDashboard() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
           {/* LEFT PANEL: KELOLA TAMU */}
           <section
-            className={`lg:col-span-7 rounded-2xl bg-[#ffffff] border border-[#bdd4eb] p-5 shadow-xs space-y-4 ${
+            className={`lg:col-span-7 rounded-2xl bg-[#ffffff] border border-[#c9d0bc] p-5 shadow-xs space-y-4 ${
               activeTab === "guests" ? "block" : "hidden lg:block"
             }`}
           >
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <h2 className="font-cinzel text-base font-semibold tracking-wider text-[#29425e]">
+              <h2 className="font-cinzel text-base font-semibold tracking-wider text-[#4d141f]">
                 Daftar Tamu Undangan
               </h2>
               <div className="flex flex-wrap items-center gap-2">
@@ -998,7 +998,7 @@ export default function AdminDashboard() {
                     setModalTab("edit");
                     setIsTemplateModalOpen(true);
                   }}
-                  className="px-3 py-1.5 rounded-lg bg-[#e5effa] hover:bg-[#d0e1f2] border border-[#bdd4eb] text-[11px] font-medium text-[#29425e] cursor-pointer"
+                  className="px-3 py-1.5 rounded-lg bg-[#ebefe3] hover:bg-[#d8ddcd] border border-[#c9d0bc] text-[11px] font-medium text-[#4d141f] cursor-pointer"
                 >
                   Edit Teks WA
                 </button>
@@ -1012,7 +1012,7 @@ export default function AdminDashboard() {
                     setPasteText("");
                     setIsImportModalOpen(true);
                   }}
-                  className="px-3 py-1.5 rounded-lg bg-[#345478] hover:bg-[#29425e] text-[11px] font-medium text-[#f7fbff] cursor-pointer"
+                  className="px-3 py-1.5 rounded-lg bg-[#6e1f2e] hover:bg-[#4d141f] text-[11px] font-medium text-[#fdfbf7] cursor-pointer"
                 >
                   Upload Excel / Paste
                 </button>
@@ -1035,12 +1035,12 @@ export default function AdminDashboard() {
                 value={newGuestName}
                 onChange={(e) => setNewGuestName(e.target.value)}
                 placeholder="Ketik nama tamu baru (mis. Bpk. Ahmad & Keluarga)"
-                className="flex-1 rounded-xl bg-[#f2f7fd] border border-[#bdd4eb] focus:border-[#345478] focus:outline-none px-3.5 py-2.5 text-sm text-[#243952] placeholder:text-[#6a839e]"
+                className="flex-1 rounded-xl bg-[#f8f5ee] border border-[#c9d0bc] focus:border-[#6e1f2e] focus:outline-none px-3.5 py-2.5 text-sm text-[#4a1822] placeholder:text-[#636f51]"
               />
               <button
                 type="submit"
                 disabled={loading}
-                className="px-4 py-2.5 rounded-xl bg-[#345478] hover:bg-[#29425e] disabled:opacity-60 text-xs font-semibold text-[#f7fbff] whitespace-nowrap cursor-pointer"
+                className="px-4 py-2.5 rounded-xl bg-[#6e1f2e] hover:bg-[#4d141f] disabled:opacity-60 text-xs font-semibold text-[#fdfbf7] whitespace-nowrap cursor-pointer"
               >
                 + Tambah
               </button>
@@ -1056,7 +1056,7 @@ export default function AdminDashboard() {
                   setGuestPage(1);
                 }}
                 placeholder="Cari nama tamu..."
-                className="flex-1 rounded-xl bg-[#f2f7fd] border border-[#bdd4eb] focus:border-[#345478] focus:outline-none px-3.5 py-2 text-xs text-[#243952]"
+                className="flex-1 rounded-xl bg-[#f8f5ee] border border-[#c9d0bc] focus:border-[#6e1f2e] focus:outline-none px-3.5 py-2 text-xs text-[#4a1822]"
               />
               <div className="flex gap-1.5">
                 {[
@@ -1073,8 +1073,8 @@ export default function AdminDashboard() {
                     }}
                     className={`px-3 py-1.5 rounded-lg text-[11px] font-medium border transition-colors cursor-pointer ${
                       guestFilter === f.key
-                        ? "bg-[#345478] text-[#f7fbff] border-[#345478]"
-                        : "bg-[#f2f7fd] text-[#2c4969] border-[#bdd4eb]"
+                        ? "bg-[#6e1f2e] text-[#fdfbf7] border-[#6e1f2e]"
+                        : "bg-[#f8f5ee] text-[#5a1724] border-[#c9d0bc]"
                     }`}
                   >
                     {f.label}
@@ -1086,7 +1086,7 @@ export default function AdminDashboard() {
             {/* Guest List */}
             <div className="space-y-3">
               {paginatedGuests.length === 0 ? (
-                <div className="rounded-xl bg-[#f2f7fd] border border-dashed border-[#bdd4eb] p-8 text-center text-xs text-[#6a839e]">
+                <div className="rounded-xl bg-[#f8f5ee] border border-dashed border-[#c9d0bc] p-8 text-center text-xs text-[#636f51]">
                   Belum ada tamu yang cocok. Tambahkan manual atau unggah Excel di atas.
                 </div>
               ) : (
@@ -1098,14 +1098,14 @@ export default function AdminDashboard() {
                   return (
                     <div
                       key={guest.id}
-                      className="rounded-xl bg-[#f5f9fe] border border-[#d0e1f2] p-3.5 space-y-2.5"
+                      className="rounded-xl bg-[#faf7f1] border border-[#d8ddcd] p-3.5 space-y-2.5"
                     >
                       <div className="flex items-start justify-between gap-2">
                         <div className="min-w-0">
-                          <h3 className="font-semibold text-sm text-[#243952] break-words">
+                          <h3 className="font-semibold text-sm text-[#4a1822] break-words">
                             {guest.name}
                           </h3>
-                          <p className="text-[10.5px] font-mono text-[#6a839e] truncate mt-0.5">
+                          <p className="text-[10.5px] font-mono text-[#636f51] truncate mt-0.5">
                             {link}
                           </p>
                         </div>
@@ -1129,7 +1129,7 @@ export default function AdminDashboard() {
                           className={`px-2.5 py-0.5 rounded-full text-[10.5px] font-semibold border cursor-pointer ${
                             sent
                               ? "bg-emerald-50 text-emerald-800 border-emerald-300"
-                              : "bg-[#e5effa] text-[#345478] border-[#bdd4eb]"
+                              : "bg-[#ebefe3] text-[#6e1f2e] border-[#c9d0bc]"
                           }`}
                         >
                           {sent ? "✓ Sudah Terkirim" : "Belum Terkirim"}
@@ -1141,7 +1141,7 @@ export default function AdminDashboard() {
                             setIgModalTarget({ id: guest.id, name: guest.name, link });
                             setIgUsernameInput(igHandle);
                           }}
-                          className="px-2.5 py-0.5 rounded-full text-[10.5px] font-medium bg-[#ffffff] border border-[#bdd4eb] text-[#2c4969] hover:border-[#345478] cursor-pointer"
+                          className="px-2.5 py-0.5 rounded-full text-[10.5px] font-medium bg-[#ffffff] border border-[#c9d0bc] text-[#5a1724] hover:border-[#6e1f2e] cursor-pointer"
                         >
                           {igHandle ? `@${igHandle}` : "+ Atur IG"}
                         </button>
@@ -1172,7 +1172,7 @@ export default function AdminDashboard() {
                               "Teks undangan disalin."
                             )
                           }
-                          className="py-1.5 px-2.5 rounded-lg bg-[#e5effa] hover:bg-[#d0e1f2] text-[#243952] text-[11px] font-medium border border-[#bdd4eb] cursor-pointer"
+                          className="py-1.5 px-2.5 rounded-lg bg-[#ebefe3] hover:bg-[#d8ddcd] text-[#4a1822] text-[11px] font-medium border border-[#c9d0bc] cursor-pointer"
                         >
                           {copiedId === `text-${guest.id}` ? "Tersalin!" : "Salin Teks"}
                         </button>
@@ -1181,7 +1181,7 @@ export default function AdminDashboard() {
                           onClick={() =>
                             handleCopyText(link, `link-${guest.id}`, "Link personal disalin.")
                           }
-                          className="py-1.5 px-2.5 rounded-lg bg-[#ffffff] hover:bg-[#e5effa] text-[#29425e] text-[11px] font-medium border border-[#bdd4eb] cursor-pointer"
+                          className="py-1.5 px-2.5 rounded-lg bg-[#ffffff] hover:bg-[#ebefe3] text-[#4d141f] text-[11px] font-medium border border-[#c9d0bc] cursor-pointer"
                         >
                           {copiedId === `link-${guest.id}` ? "Tersalin!" : "Salin Link"}
                         </button>
@@ -1199,18 +1199,18 @@ export default function AdminDashboard() {
                   type="button"
                   disabled={safeGuestPage <= 1}
                   onClick={() => setGuestPage((p) => Math.max(1, p - 1))}
-                  className="px-3 py-1 rounded-lg border border-[#bdd4eb] bg-[#f2f7fd] text-xs disabled:opacity-40 cursor-pointer"
+                  className="px-3 py-1 rounded-lg border border-[#c9d0bc] bg-[#f8f5ee] text-xs disabled:opacity-40 cursor-pointer"
                 >
                   Prev
                 </button>
-                <span className="text-xs text-[#2c4969] px-2">
+                <span className="text-xs text-[#5a1724] px-2">
                   Hal {safeGuestPage} / {totalGuestPages}
                 </span>
                 <button
                   type="button"
                   disabled={safeGuestPage >= totalGuestPages}
                   onClick={() => setGuestPage((p) => Math.min(totalGuestPages, p + 1))}
-                  className="px-3 py-1 rounded-lg border border-[#bdd4eb] bg-[#f2f7fd] text-xs disabled:opacity-40 cursor-pointer"
+                  className="px-3 py-1 rounded-lg border border-[#c9d0bc] bg-[#f8f5ee] text-xs disabled:opacity-40 cursor-pointer"
                 >
                   Next
                 </button>
@@ -1220,12 +1220,12 @@ export default function AdminDashboard() {
 
           {/* RIGHT PANEL: RESPON RSVP */}
           <section
-            className={`lg:col-span-5 rounded-2xl bg-[#ffffff] border border-[#bdd4eb] p-5 shadow-xs space-y-4 ${
+            className={`lg:col-span-5 rounded-2xl bg-[#ffffff] border border-[#c9d0bc] p-5 shadow-xs space-y-4 ${
               activeTab === "rsvp" ? "block" : "hidden lg:block"
             }`}
           >
             <div className="flex items-center justify-between gap-2">
-              <h2 className="font-cinzel text-base font-semibold tracking-wider text-[#29425e]">
+              <h2 className="font-cinzel text-base font-semibold tracking-wider text-[#4d141f]">
                 Respon RSVP
               </h2>
               {totalRsvps > 0 && (
@@ -1255,8 +1255,8 @@ export default function AdminDashboard() {
                   }}
                   className={`px-3 py-1.5 rounded-lg text-[11px] font-medium border cursor-pointer ${
                     rsvpFilter === f.key
-                      ? "bg-[#345478] text-[#f7fbff] border-[#345478]"
-                      : "bg-[#f2f7fd] text-[#2c4969] border-[#bdd4eb]"
+                      ? "bg-[#6e1f2e] text-[#fdfbf7] border-[#6e1f2e]"
+                      : "bg-[#f8f5ee] text-[#5a1724] border-[#c9d0bc]"
                   }`}
                 >
                   {f.label}
@@ -1267,7 +1267,7 @@ export default function AdminDashboard() {
             {/* RSVP Cards */}
             <div className="space-y-3">
               {paginatedRsvps.length === 0 ? (
-                <div className="rounded-xl bg-[#f2f7fd] border border-dashed border-[#bdd4eb] p-8 text-center text-xs text-[#6a839e]">
+                <div className="rounded-xl bg-[#f8f5ee] border border-dashed border-[#c9d0bc] p-8 text-center text-xs text-[#636f51]">
                   Belum ada konfirmasi RSVP yang masuk.
                 </div>
               ) : (
@@ -1276,10 +1276,10 @@ export default function AdminDashboard() {
                   return (
                     <div
                       key={rsvp.id}
-                      className="rounded-xl bg-[#f5f9fe] border border-[#d0e1f2] p-3.5 flex items-start justify-between gap-3"
+                      className="rounded-xl bg-[#faf7f1] border border-[#d8ddcd] p-3.5 flex items-start justify-between gap-3"
                     >
                       <div className="min-w-0 space-y-1">
-                        <h3 className="font-semibold text-sm text-[#243952]">
+                        <h3 className="font-semibold text-sm text-[#4a1822]">
                           {rsvp.name}
                         </h3>
                         <span
@@ -1292,9 +1292,9 @@ export default function AdminDashboard() {
                           {isYes ? `HADIR • ${rsvp.guests} TAMU` : "TIDAK HADIR"}
                         </span>
                         {rsvp.address && (
-                          <p className="text-[11px] text-[#2c4969]">{rsvp.address}</p>
+                          <p className="text-[11px] text-[#5a1724]">{rsvp.address}</p>
                         )}
-                        <p className="text-[10px] text-[#6a839e]">
+                        <p className="text-[10px] text-[#636f51]">
                           {new Date(rsvp.created_at).toLocaleString("id-ID")}
                         </p>
                       </div>
@@ -1319,18 +1319,18 @@ export default function AdminDashboard() {
                   type="button"
                   disabled={safeRsvpPage <= 1}
                   onClick={() => setRsvpPage((p) => Math.max(1, p - 1))}
-                  className="px-3 py-1 rounded-lg border border-[#bdd4eb] bg-[#f2f7fd] text-xs disabled:opacity-40 cursor-pointer"
+                  className="px-3 py-1 rounded-lg border border-[#c9d0bc] bg-[#f8f5ee] text-xs disabled:opacity-40 cursor-pointer"
                 >
                   Prev
                 </button>
-                <span className="text-xs text-[#2c4969] px-2">
+                <span className="text-xs text-[#5a1724] px-2">
                   Hal {safeRsvpPage} / {totalRsvpPages}
                 </span>
                 <button
                   type="button"
                   disabled={safeRsvpPage >= totalRsvpPages}
                   onClick={() => setRsvpPage((p) => Math.min(totalRsvpPages, p + 1))}
-                  className="px-3 py-1 rounded-lg border border-[#bdd4eb] bg-[#f2f7fd] text-xs disabled:opacity-40 cursor-pointer"
+                  className="px-3 py-1 rounded-lg border border-[#c9d0bc] bg-[#f8f5ee] text-xs disabled:opacity-40 cursor-pointer"
                 >
                   Next
                 </button>
@@ -1345,28 +1345,28 @@ export default function AdminDashboard() {
       {/* ==================================================================== */}
       {isImportModalOpen && (
         <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="w-full max-w-lg rounded-2xl bg-[#ffffff] border border-[#bdd4eb] p-5 shadow-2xl space-y-4 max-h-[90dvh] overflow-y-auto">
+          <div className="w-full max-w-lg rounded-2xl bg-[#ffffff] border border-[#c9d0bc] p-5 shadow-2xl space-y-4 max-h-[90dvh] overflow-y-auto">
             <div className="flex items-center justify-between">
-              <h3 className="font-cinzel text-base font-semibold text-[#29425e]">
+              <h3 className="font-cinzel text-base font-semibold text-[#4d141f]">
                 Impor Daftar Tamu
               </h3>
               <button
                 type="button"
                 onClick={() => setIsImportModalOpen(false)}
-                className="text-xl text-[#6a839e] hover:text-[#243952] cursor-pointer"
+                className="text-xl text-[#636f51] hover:text-[#4a1822] cursor-pointer"
               >
                 &times;
               </button>
             </div>
 
-            <div className="grid grid-cols-2 gap-2 p-1 rounded-xl bg-[#e5effa]">
+            <div className="grid grid-cols-2 gap-2 p-1 rounded-xl bg-[#ebefe3]">
               <button
                 type="button"
                 onClick={() => setImportMethod("file")}
                 className={`py-2 rounded-lg text-xs font-semibold cursor-pointer ${
                   importMethod === "file"
-                    ? "bg-[#345478] text-white"
-                    : "text-[#2c4969]"
+                    ? "bg-[#6e1f2e] text-white"
+                    : "text-[#5a1724]"
                 }`}
               >
                 Upload Excel / CSV
@@ -1376,8 +1376,8 @@ export default function AdminDashboard() {
                 onClick={() => setImportMethod("paste")}
                 className={`py-2 rounded-lg text-xs font-semibold cursor-pointer ${
                   importMethod === "paste"
-                    ? "bg-[#345478] text-white"
-                    : "text-[#2c4969]"
+                    ? "bg-[#6e1f2e] text-white"
+                    : "text-[#5a1724]"
                 }`}
               >
                 Tempel Daftar Nama
@@ -1389,11 +1389,11 @@ export default function AdminDashboard() {
                 <button
                   type="button"
                   onClick={handleDownloadTemplate}
-                  className="w-full py-2 rounded-xl border border-[#6993c4] bg-[#f2f7fd] hover:bg-[#e5effa] text-xs font-semibold text-[#2c4969] cursor-pointer"
+                  className="w-full py-2 rounded-xl border border-[#6e1f2e] bg-[#f8f5ee] hover:bg-[#ebefe3] text-xs font-semibold text-[#5a1724] cursor-pointer"
                 >
                   Unduh Contoh (.xlsx)
                 </button>
-                <div className="rounded-xl border-2 border-dashed border-[#bdd4eb] bg-[#f2f7fd] p-5 text-center">
+                <div className="rounded-xl border-2 border-dashed border-[#c9d0bc] bg-[#f8f5ee] p-5 text-center">
                   <input
                     ref={fileInputRef}
                     type="file"
@@ -1404,12 +1404,12 @@ export default function AdminDashboard() {
                   <button
                     type="button"
                     onClick={() => fileInputRef.current?.click()}
-                    className="px-4 py-2 rounded-lg bg-[#345478] text-white text-xs font-medium cursor-pointer"
+                    className="px-4 py-2 rounded-lg bg-[#6e1f2e] text-white text-xs font-medium cursor-pointer"
                   >
                     Pilih File Excel / CSV
                   </button>
                   {importFileName && (
-                    <p className="text-xs text-[#2c4969] mt-2">{importFileName}</p>
+                    <p className="text-xs text-[#5a1724] mt-2">{importFileName}</p>
                   )}
                 </div>
               </div>
@@ -1420,9 +1420,9 @@ export default function AdminDashboard() {
                   value={pasteText}
                   onChange={(e) => handlePasteChange(e.target.value)}
                   placeholder={"1. Bpk. Budi Santoso\n2. Ibu Siti Aminah\n- Raka Pratama"}
-                  className="w-full rounded-xl bg-[#f2f7fd] border border-[#bdd4eb] p-3 text-xs text-[#243952]"
+                  className="w-full rounded-xl bg-[#f8f5ee] border border-[#c9d0bc] p-3 text-xs text-[#4a1822]"
                 />
-                <p className="text-[11px] text-[#6a839e] mt-1">
+                <p className="text-[11px] text-[#636f51] mt-1">
                   Nomor urut &amp; simbol bullet otomatis dibersihkan.
                 </p>
               </div>
@@ -1435,7 +1435,7 @@ export default function AdminDashboard() {
             )}
 
             {(parsedGuestNames.length > 0 || skippedDuplicates.length > 0) && (
-              <div className="rounded-xl bg-[#f2f7fd] border border-[#bdd4eb] p-3 text-xs space-y-1">
+              <div className="rounded-xl bg-[#f8f5ee] border border-[#c9d0bc] p-3 text-xs space-y-1">
                 <p className="font-semibold text-emerald-800">
                   Siap diimpor: {parsedGuestNames.length} tamu baru
                 </p>
@@ -1451,7 +1451,7 @@ export default function AdminDashboard() {
               <button
                 type="button"
                 onClick={() => setIsImportModalOpen(false)}
-                className="px-4 py-2 rounded-xl border border-[#bdd4eb] text-xs font-medium cursor-pointer"
+                className="px-4 py-2 rounded-xl border border-[#c9d0bc] text-xs font-medium cursor-pointer"
               >
                 Batal
               </button>
@@ -1459,7 +1459,7 @@ export default function AdminDashboard() {
                 type="button"
                 disabled={parsedGuestNames.length === 0 || isImporting}
                 onClick={handleConfirmImport}
-                className="px-5 py-2 rounded-xl bg-[#345478] hover:bg-[#29425e] disabled:opacity-50 text-white text-xs font-semibold cursor-pointer"
+                className="px-5 py-2 rounded-xl bg-[#6e1f2e] hover:bg-[#4d141f] disabled:opacity-50 text-white text-xs font-semibold cursor-pointer"
               >
                 {isImporting ? "Mengimpor..." : `Impor (${parsedGuestNames.length})`}
               </button>
@@ -1473,26 +1473,26 @@ export default function AdminDashboard() {
       {/* ==================================================================== */}
       {isTemplateModalOpen && (
         <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="w-full max-w-lg rounded-2xl bg-[#ffffff] border border-[#bdd4eb] p-5 shadow-2xl space-y-4 max-h-[90dvh] overflow-y-auto">
+          <div className="w-full max-w-lg rounded-2xl bg-[#ffffff] border border-[#c9d0bc] p-5 shadow-2xl space-y-4 max-h-[90dvh] overflow-y-auto">
             <div className="flex items-center justify-between">
-              <h3 className="font-cinzel text-base font-semibold text-[#29425e]">
+              <h3 className="font-cinzel text-base font-semibold text-[#4d141f]">
                 Format Pesan WhatsApp
               </h3>
               <button
                 type="button"
                 onClick={() => setIsTemplateModalOpen(false)}
-                className="text-xl text-[#6a839e] cursor-pointer"
+                className="text-xl text-[#636f51] cursor-pointer"
               >
                 &times;
               </button>
             </div>
 
-            <div className="grid grid-cols-2 gap-2 p-1 rounded-xl bg-[#e5effa]">
+            <div className="grid grid-cols-2 gap-2 p-1 rounded-xl bg-[#ebefe3]">
               <button
                 type="button"
                 onClick={() => setModalTab("edit")}
                 className={`py-1.5 rounded-lg text-xs font-semibold cursor-pointer ${
-                  modalTab === "edit" ? "bg-[#345478] text-white" : "text-[#2c4969]"
+                  modalTab === "edit" ? "bg-[#6e1f2e] text-white" : "text-[#5a1724]"
                 }`}
               >
                 Editor
@@ -1501,7 +1501,7 @@ export default function AdminDashboard() {
                 type="button"
                 onClick={() => setModalTab("preview")}
                 className={`py-1.5 rounded-lg text-xs font-semibold cursor-pointer ${
-                  modalTab === "preview" ? "bg-[#345478] text-white" : "text-[#2c4969]"
+                  modalTab === "preview" ? "bg-[#6e1f2e] text-white" : "text-[#5a1724]"
                 }`}
               >
                 Pratinjau
@@ -1514,14 +1514,14 @@ export default function AdminDashboard() {
                   <button
                     type="button"
                     onClick={() => insertVariable("{nama}")}
-                    className="px-2.5 py-1 rounded-lg bg-[#e5effa] border border-[#bdd4eb] text-[11px] font-semibold text-[#29425e] cursor-pointer"
+                    className="px-2.5 py-1 rounded-lg bg-[#ebefe3] border border-[#c9d0bc] text-[11px] font-semibold text-[#4d141f] cursor-pointer"
                   >
                     + {"{nama}"}
                   </button>
                   <button
                     type="button"
                     onClick={() => insertVariable("{link}")}
-                    className="px-2.5 py-1 rounded-lg bg-[#e5effa] border border-[#bdd4eb] text-[11px] font-semibold text-[#29425e] cursor-pointer"
+                    className="px-2.5 py-1 rounded-lg bg-[#ebefe3] border border-[#c9d0bc] text-[11px] font-semibold text-[#4d141f] cursor-pointer"
                   >
                     + {"{link}"}
                   </button>
@@ -1531,7 +1531,7 @@ export default function AdminDashboard() {
                   rows={10}
                   value={tempTemplate}
                   onChange={(e) => setTempTemplate(e.target.value)}
-                  className="w-full rounded-xl bg-[#f2f7fd] border border-[#bdd4eb] p-3 text-xs leading-relaxed text-[#243952]"
+                  className="w-full rounded-xl bg-[#f8f5ee] border border-[#c9d0bc] p-3 text-xs leading-relaxed text-[#4a1822]"
                 />
               </div>
             ) : (
@@ -1546,7 +1546,7 @@ export default function AdminDashboard() {
               <button
                 type="button"
                 onClick={() => setTempTemplate(DEFAULT_WA_TEMPLATE)}
-                className="text-xs text-[#6a839e] hover:text-[#243952] underline cursor-pointer"
+                className="text-xs text-[#636f51] hover:text-[#4a1822] underline cursor-pointer"
               >
                 Kembalikan Default
               </button>
@@ -1554,14 +1554,14 @@ export default function AdminDashboard() {
                 <button
                   type="button"
                   onClick={() => setIsTemplateModalOpen(false)}
-                  className="px-4 py-2 rounded-xl border border-[#bdd4eb] text-xs cursor-pointer"
+                  className="px-4 py-2 rounded-xl border border-[#c9d0bc] text-xs cursor-pointer"
                 >
                   Batal
                 </button>
                 <button
                   type="button"
                   onClick={handleSaveTemplate}
-                  className="px-5 py-2 rounded-xl bg-[#345478] text-white text-xs font-semibold cursor-pointer"
+                  className="px-5 py-2 rounded-xl bg-[#6e1f2e] text-white text-xs font-semibold cursor-pointer"
                 >
                   Simpan Format
                 </button>
@@ -1576,11 +1576,11 @@ export default function AdminDashboard() {
       {/* ==================================================================== */}
       {igModalTarget && (
         <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="w-full max-w-sm rounded-2xl bg-[#ffffff] border border-[#bdd4eb] p-5 shadow-2xl space-y-4">
-            <h3 className="font-cinzel text-sm font-semibold text-[#29425e]">
+          <div className="w-full max-w-sm rounded-2xl bg-[#ffffff] border border-[#c9d0bc] p-5 shadow-2xl space-y-4">
+            <h3 className="font-cinzel text-sm font-semibold text-[#4d141f]">
               Kirim DM Instagram — {igModalTarget.name}
             </h3>
-            <p className="text-xs text-[#2c4969]">
+            <p className="text-xs text-[#5a1724]">
               Masukkan username Instagram tamu agar langsung membuka ruang DM 1-on-1 (teks otomatis tersalin).
             </p>
             <input
@@ -1588,7 +1588,7 @@ export default function AdminDashboard() {
               value={igUsernameInput}
               onChange={(e) => setIgUsernameInput(e.target.value)}
               placeholder="@username_tamu"
-              className="w-full rounded-xl bg-[#f2f7fd] border border-[#bdd4eb] px-3.5 py-2.5 text-sm text-[#243952]"
+              className="w-full rounded-xl bg-[#f8f5ee] border border-[#c9d0bc] px-3.5 py-2.5 text-sm text-[#4a1822]"
             />
             <div className="flex flex-col gap-2">
               <button
@@ -1601,14 +1601,14 @@ export default function AdminDashboard() {
               <button
                 type="button"
                 onClick={() => handleConfirmIgSend(true)}
-                className="w-full py-2 rounded-xl bg-[#e5effa] text-[#29425e] text-xs font-medium cursor-pointer"
+                className="w-full py-2 rounded-xl bg-[#ebefe3] text-[#4d141f] text-xs font-medium cursor-pointer"
               >
                 Buka DM Umum Saja
               </button>
               <button
                 type="button"
                 onClick={() => setIgModalTarget(null)}
-                className="w-full py-1.5 text-xs text-[#6a839e] cursor-pointer"
+                className="w-full py-1.5 text-xs text-[#636f51] cursor-pointer"
               >
                 Batal
               </button>
@@ -1625,11 +1625,11 @@ export default function AdminDashboard() {
         isDeleteAllGuestsModalOpen ||
         isDeleteAllRsvpsModalOpen) && (
         <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="w-full max-w-sm rounded-2xl bg-[#ffffff] border border-[#bdd4eb] p-5 shadow-2xl space-y-4 text-center">
-            <h3 className="font-cinzel text-base font-semibold text-[#29425e]">
+          <div className="w-full max-w-sm rounded-2xl bg-[#ffffff] border border-[#c9d0bc] p-5 shadow-2xl space-y-4 text-center">
+            <h3 className="font-cinzel text-base font-semibold text-[#4d141f]">
               Konfirmasi Penghapusan
             </h3>
-            <p className="text-xs text-[#2c4969] leading-relaxed">
+            <p className="text-xs text-[#5a1724] leading-relaxed">
               {guestToDelete &&
                 `Hapus "${guestToDelete.name}" dari daftar tamu? Data RSVP dengan nama yang sama juga akan dibersihkan.`}
               {rsvpToDelete && `Hapus data RSVP milik "${rsvpToDelete.name}"?`}
@@ -1648,7 +1648,7 @@ export default function AdminDashboard() {
                   setIsDeleteAllGuestsModalOpen(false);
                   setIsDeleteAllRsvpsModalOpen(false);
                 }}
-                className="px-4 py-2 rounded-xl border border-[#bdd4eb] text-xs font-medium cursor-pointer"
+                className="px-4 py-2 rounded-xl border border-[#c9d0bc] text-xs font-medium cursor-pointer"
               >
                 Batal
               </button>

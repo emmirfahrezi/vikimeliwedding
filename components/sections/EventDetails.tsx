@@ -12,18 +12,18 @@ export default function EventDetails() {
 
   return (
     <>
-      {/* SECTION 4A: ACARA — SCENIC TRANSPARENT WINDOW BACK TO LIVE LAKE COMO WATERCOLOR */}
+      {/* SECTION 4A: ACARA — SCENIC TRANSPARENT WINDOW BACK TO MAROON & OLIVE WATERCOLOR */}
       <section
         id="acara"
         className="relative min-h-[88dvh] flex flex-col justify-center gap-5 px-5 py-24"
         style={{
           background:
-            "linear-gradient(180deg, rgba(235,244,253,0.45) 0%, rgba(235,244,253,0.08) 22%, rgba(235,244,253,0.08) 78%, rgba(242,246,251,0.92) 100%)",
+            "linear-gradient(180deg, rgba(245,242,234,0.45) 0%, rgba(245,242,234,0.08) 22%, rgba(245,242,234,0.08) 78%, rgba(238,241,231,0.92) 100%)",
         }}
       >
         <ScrollReveal direction="up" className="text-center mb-1">
           <SectionEyebrow>Wedding Celebration</SectionEyebrow>
-          <h2 className="font-cormorant text-[34px] font-normal text-[#243952] text-halo mt-1">
+          <h2 className="font-cormorant text-[34px] font-normal text-[#5c1826] text-halo mt-1">
             Rangkaian Acara
           </h2>
         </ScrollReveal>
@@ -32,23 +32,22 @@ export default function EventDetails() {
           <ParallaxDrift key={ev.title} speed={idx === 0 ? -12 : 12}>
             <ScrollReveal direction="up" delay={idx * 120 + 80}>
               <div className="hydrangea-glass stationery-inner rounded-2xl px-6 py-8 text-center overflow-hidden">
-                {/* Delicate Roman Numeral Crest */}
-                <span className="inline-flex items-center justify-center w-8 h-8 rounded-full bg-[#e9f2fb] border border-[#bfd7ee] font-cormorant text-[13px] font-semibold text-[#3f6691] mb-3">
+                <span className="inline-flex items-center justify-center w-8 h-8 rounded-full bg-[#eef2e6] border border-[#bec7ad] font-cormorant text-[13px] font-semibold text-[#4e5c3b] mb-3">
                   {ev.romanNumeral}
                 </span>
 
-                <h3 className="font-cormorant text-[27px] font-normal tracking-[0.14em] uppercase text-[#243952]">
+                <h3 className="font-cormorant text-[27px] font-normal tracking-[0.14em] uppercase text-[#5c1826]">
                   {ev.title}
                 </h3>
 
                 <HydrangeaDivider className="my-3.5" />
 
-                <p className="text-[13px] font-semibold text-[#355170]">
+                <p className="text-[13px] font-semibold text-[#4b5838]">
                   {ev.dayDate}
                 </p>
-                <p className="mt-1 inline-flex items-center gap-1.5 text-[12.5px] text-[#55708c]">
+                <p className="mt-1 inline-flex items-center gap-1.5 text-[12.5px] text-[#5e6a4c]">
                   <svg
-                    className="w-3.5 h-3.5 text-[#6d94be]"
+                    className="w-3.5 h-3.5 text-[#7a2434]"
                     fill="none"
                     stroke="currentColor"
                     strokeWidth={1.7}
@@ -60,11 +59,11 @@ export default function EventDetails() {
                   {ev.time}
                 </p>
 
-                <div className="mt-4 pt-4 border-t border-[#d8e7f6]">
-                  <p className="font-cormorant text-[20px] font-semibold text-[#243952]">
+                <div className="mt-4 pt-4 border-t border-[#e5dfd2]">
+                  <p className="font-cormorant text-[20px] font-semibold text-[#5a1826]">
                     {ev.venue}
                   </p>
-                  <p className="mt-1 text-[12px] leading-relaxed text-[#5c7590] max-w-[275px] mx-auto">
+                  <p className="mt-1 text-[12px] leading-relaxed text-[#5e564e] max-w-[275px] mx-auto">
                     {ev.address}
                   </p>
                 </div>
@@ -76,7 +75,7 @@ export default function EventDetails() {
                   className="inline-flex items-center gap-1.5 mt-6 px-6 py-2.5 rounded-full hydrangea-btn text-[10.5px] font-semibold tracking-[0.18em] uppercase"
                 >
                   <svg
-                    className="w-3.5 h-3.5 text-[#4a74a3]"
+                    className="w-3.5 h-3.5 text-[#5b6946]"
                     fill="none"
                     stroke="currentColor"
                     strokeWidth={1.8}
@@ -97,18 +96,18 @@ export default function EventDetails() {
         ))}
       </section>
 
-      {/* SECTION 4B: LOKASI ACARA — SOFT PEARL-MIST PAPER BAND */}
+      {/* SECTION 4B: LOKASI ACARA — SOFT OLIVE-LINEN PAPER BAND */}
       <section
         id="lokasi"
         className="relative min-h-[84dvh] flex flex-col justify-center px-5 py-20"
         style={{
           background:
-            "linear-gradient(180deg, #f2f6fb 0%, #edf3f9 65%, #f7f4ee 100%)",
+            "linear-gradient(180deg, #eef1e7 0%, #eaece2 65%, #f8f4ec 100%)",
         }}
       >
         <ScrollReveal direction="up" className="text-center mb-6">
           <SectionEyebrow>Venue &amp; Directions</SectionEyebrow>
-          <h2 className="font-cormorant text-[35px] font-normal text-[#243952] text-halo mt-1">
+          <h2 className="font-cormorant text-[35px] font-normal text-[#5c1826] text-halo mt-1">
             Lokasi Acara
           </h2>
         </ScrollReveal>
@@ -116,7 +115,7 @@ export default function EventDetails() {
         <ParallaxDrift speed={-10}>
           <ScrollReveal direction="zoom" delay={100}>
             <div className="hydrangea-glass stationery-inner rounded-2xl overflow-hidden w-full aspect-[4/3] relative flex items-center justify-center p-1.5">
-              <div className="w-full h-full rounded-xl overflow-hidden bg-white/50 flex items-center justify-center">
+              <div className="w-full h-full rounded-xl overflow-hidden bg-[#f8f5ef] flex items-center justify-center">
                 {mapLoaded ? (
                   <iframe
                     title="Peta Lokasi Pernikahan"
@@ -130,9 +129,9 @@ export default function EventDetails() {
                   <button
                     type="button"
                     onClick={() => setMapLoaded(true)}
-                    className="w-full h-full flex flex-col items-center justify-center gap-3 text-[#53708d] hover:text-[#243952] hover:bg-white/45 transition-colors cursor-pointer px-6"
+                    className="w-full h-full flex flex-col items-center justify-center gap-3 text-[#576444] hover:text-[#5c1826] hover:bg-white/60 transition-colors cursor-pointer px-6"
                   >
-                    <span className="w-12 h-12 rounded-full bg-[#e6f1fb] border border-[#b8d3ee] flex items-center justify-center text-[#4d79aa] shadow-sm">
+                    <span className="w-12 h-12 rounded-full bg-[#edf1e5] border border-[#bfc8ae] flex items-center justify-center text-[#6e1f2e] shadow-sm">
                       <svg
                         className="w-5 h-5"
                         fill="none"
@@ -161,10 +160,10 @@ export default function EventDetails() {
         <ParallaxDrift speed={10} className="mt-4">
           <ScrollReveal direction="up" delay={200}>
             <div className="hydrangea-glass stationery-inner rounded-2xl px-6 py-7 text-center">
-              <h3 className="font-cormorant text-[23px] font-medium text-[#243952]">
+              <h3 className="font-cormorant text-[23px] font-medium text-[#5c1826]">
                 {WEDDING_DATA.events.primaryVenueTitle}
               </h3>
-              <p className="mt-2 text-[12px] leading-relaxed text-[#58728d] max-w-[290px] mx-auto">
+              <p className="mt-2 text-[12px] leading-relaxed text-[#5c554d] max-w-[290px] mx-auto">
                 {WEDDING_DATA.events.primaryLocationLabel}
               </p>
               <a

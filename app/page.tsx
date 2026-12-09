@@ -313,15 +313,15 @@ function WeddingContent() {
 
   return (
     <div
-      className="relative w-full min-h-dvh flex justify-center select-none text-[#243952] font-jakarta"
+      className="relative w-full min-h-dvh flex justify-center select-none text-[#3a1f24] font-jakarta"
       style={{
         background:
-          "radial-gradient(circle at 18% 14%, #f4f8fd 0%, #e5eef8 45%, #dbe5f2 100%)",
+          "radial-gradient(circle at 18% 14%, #f7f4ec 0%, #ecece2 48%, #e2e4d8 100%)",
       }}
     >
       {/* Global Custom Toast Popup for Errors */}
       {(rsvpError || wishError) && (
-        <div className="fixed top-16 left-1/2 -translate-x-1/2 z-[100] bg-[#1e3248]/95 border border-[#8fb6de]/40 text-[#eef5fc] px-5 py-3 rounded-full shadow-2xl backdrop-blur-md flex items-center gap-3 animate-fadeIn w-[90%] max-w-[390px]">
+        <div className="fixed top-16 left-1/2 -translate-x-1/2 z-[100] bg-[#4c1520]/95 border border-[#c4a975]/50 text-[#faf6ef] px-5 py-3 rounded-full shadow-2xl flex items-center gap-3 animate-fadeIn w-[90%] max-w-[390px]">
           <span className="text-xs font-medium tracking-wide flex-1">
             {rsvpError || wishError}
           </span>
@@ -331,7 +331,7 @@ function WeddingContent() {
               setRsvpError("");
               setWishError("");
             }}
-            className="text-[#9ec1e6] hover:text-white transition-colors cursor-pointer text-lg leading-none"
+            className="text-[#dfc7a2] hover:text-white transition-colors cursor-pointer text-lg leading-none"
           >
             &times;
           </button>
@@ -349,9 +349,9 @@ function WeddingContent() {
       {/* Multi-Layer Lake Como & Hydrangea Parallax Scenic Backdrop + Botanical Frame */}
       <BackgroundVideo />
 
-      {/* MAIN SCROLLABLE HYDRANGEA INVITATION COLUMN */}
+      {/* MAIN SCROLLABLE MAROON & OLIVE INVITATION COLUMN */}
       <main
-        className={`relative z-10 w-full max-w-[430px] mx-auto bg-transparent flex flex-col overflow-x-clip shadow-[0_12px_60px_rgba(32,56,88,0.14)] border-x border-white/60 transition-opacity duration-700 ease-out ${
+        className={`relative z-10 w-full max-w-[430px] mx-auto bg-transparent flex flex-col overflow-x-clip shadow-[0_12px_60px_rgba(68,24,34,0.14)] border-x border-[#e5dfd2] transition-opacity duration-700 ease-out ${
           isCurtainOpen ? "opacity-100" : "opacity-0"
         }`}
       >
@@ -425,7 +425,7 @@ function WeddingContent() {
 
 export default function Home() {
   return (
-    <Suspense fallback={<div className="min-h-dvh bg-[#e9edf5]" />}>
+    <Suspense fallback={<div className="min-h-dvh bg-[#edece5]" />}>
       <WeddingContent />
     </Suspense>
   );

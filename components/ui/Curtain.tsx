@@ -24,7 +24,7 @@ export default function Curtain({ stage, isCurtainOpen }: CurtainProps) {
         className="relative w-full max-w-[430px] h-dvh flex items-center justify-center overflow-hidden"
         style={{
           background:
-            "radial-gradient(ellipse at 50% 48%, #f8fbff 0%, #dcebf8 54%, #b5d1ea 100%)",
+            "radial-gradient(ellipse at 50% 48%, #fcfaf5 0%, #f1ebe0 55%, #dfe3d4 100%)",
         }}
       >
         <div
@@ -38,13 +38,13 @@ export default function Curtain({ stage, isCurtainOpen }: CurtainProps) {
             size="md"
             className="mb-5"
           />
-          <span className="font-pinyon text-[64px] leading-[0.86] text-[#243952] drop-shadow-[0_2px_18px_rgba(255,255,255,0.9)]">
+          <span className="font-pinyon text-[64px] leading-[0.86] text-[#5c1826]">
             {WEDDING_DATA.bride.nickname}
           </span>
-          <span className="font-pinyon text-[30px] text-[#7ca3cb] -my-2">
+          <span className="font-pinyon text-[30px] text-[#6a7852] -my-2">
             &amp;
           </span>
-          <span className="font-pinyon text-[64px] leading-[0.86] text-[#243952] drop-shadow-[0_2px_18px_rgba(255,255,255,0.9)]">
+          <span className="font-pinyon text-[64px] leading-[0.86] text-[#5c1826]">
             {WEDDING_DATA.groom.nickname}
           </span>
         </div>

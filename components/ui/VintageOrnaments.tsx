@@ -17,15 +17,15 @@ export function MonogramCrest({
   const txt = size === "sm" ? "text-[17px]" : "text-[23px]";
   return (
     <div
-      className={`relative inline-flex items-center justify-center ${dim} rounded-full bg-white/90 border border-[#b9d3ec]/85 shadow-[0_6px_18px_rgba(36,57,82,0.08)] ${className}`}
+      className={`relative inline-flex items-center justify-center ${dim} rounded-full bg-[#fdfbf7] border border-[#b9c2a6] shadow-[0_6px_18px_rgba(68,24,34,0.08)] ${className}`}
     >
-      {/* Subtle inner double hairline pearl ring */}
-      <span className="absolute inset-1.5 rounded-full border border-[#c8b896]/55 pointer-events-none" />
-      <span className="absolute -top-1 w-1.5 h-1.5 rotate-45 bg-[#8db5de] pointer-events-none" />
-      <span className="absolute -bottom-1 w-1.5 h-1.5 rotate-45 bg-[#c8b896] pointer-events-none" />
-      <div className={`font-cormorant tracking-[0.06em] text-[#243952] flex items-center gap-1 ${txt}`}>
+      {/* Subtle inner double hairline olive-champagne ring */}
+      <span className="absolute inset-1.5 rounded-full border border-[#c4a975]/55 pointer-events-none" />
+      <span className="absolute -top-1 w-1.5 h-1.5 rotate-45 bg-[#7a2434] pointer-events-none" />
+      <span className="absolute -bottom-1 w-1.5 h-1.5 rotate-45 bg-[#6a7852] pointer-events-none" />
+      <div className={`font-cormorant tracking-[0.06em] text-[#5a1826] flex items-center gap-1 ${txt}`}>
         <span>{left}</span>
-        <span className="font-pinyon text-[#6f99c7] text-[0.95em] -mx-0.5">&amp;</span>
+        <span className="font-pinyon text-[#6a7852] text-[0.95em] -mx-0.5">&amp;</span>
         <span>{right}</span>
       </div>
     </div>
@@ -38,9 +38,9 @@ export function HydrangeaDivider({ className = "" }: { className?: string }) {
       className={`flex items-center justify-center gap-3 my-4 ${className}`}
       aria-hidden="true"
     >
-      <span className="h-[1px] w-14 bg-gradient-to-r from-transparent via-[#a7c5e3] to-[#8cb2d9]" />
+      <span className="h-[1px] w-14 bg-gradient-to-r from-transparent via-[#9ea889] to-[#7d8a65]" />
       <svg
-        className="w-4 h-4 text-[#7ea6d4]"
+        className="w-4 h-4 text-[#8c3545]"
         viewBox="0 0 24 24"
         fill="currentColor"
       >
@@ -48,9 +48,9 @@ export function HydrangeaDivider({ className = "" }: { className?: string }) {
         <circle cx="16.5" cy="11.5" r="2.5" opacity="0.72" />
         <circle cx="12" cy="16" r="2.5" opacity="0.88" />
         <circle cx="7.5" cy="11.5" r="2.5" opacity="0.72" />
-        <circle cx="12" cy="11.5" r="1.4" fill="#c8b896" />
+        <circle cx="12" cy="11.5" r="1.4" fill="#c4a975" />
       </svg>
-      <span className="h-[1px] w-14 bg-gradient-to-l from-transparent via-[#a7c5e3] to-[#8cb2d9]" />
+      <span className="h-[1px] w-14 bg-gradient-to-l from-transparent via-[#9ea889] to-[#7d8a65]" />
     </div>
   );
 }
@@ -64,11 +64,11 @@ export function SectionEyebrow({
 }) {
   return (
     <div className={`inline-flex items-center gap-2 ${className}`}>
-      <span className="w-4 h-[1px] bg-[#9cbbe0]" />
-      <span className="text-[10px] font-semibold tracking-[0.28em] uppercase text-[#5c7d9f] text-halo">
+      <span className="w-4 h-[1px] bg-[#95a27d]" />
+      <span className="text-[10px] font-semibold tracking-[0.28em] uppercase text-[#586644] text-halo">
         {children}
       </span>
-      <span className="w-4 h-[1px] bg-[#9cbbe0]" />
+      <span className="w-4 h-[1px] bg-[#95a27d]" />
     </div>
   );
 }
@@ -76,9 +76,9 @@ export function SectionEyebrow({
 export function CalligraphicAmpersand({ className = "" }: { className?: string }) {
   return (
     <div
-      className={`inline-flex items-center justify-center w-11 h-11 rounded-full bg-white/92 border border-[#bfd7ee]/85 shadow-[0_4px_14px_rgba(36,57,82,0.08)] ${className}`}
+      className={`inline-flex items-center justify-center w-11 h-11 rounded-full bg-[#fdfbf7] border border-[#b9c2a6] shadow-[0_4px_14px_rgba(68,24,34,0.08)] ${className}`}
     >
-      <span className="font-pinyon text-[30px] leading-none text-[#6e98c6] pr-0.5 pt-0.5">
+      <span className="font-pinyon text-[30px] leading-none text-[#842b3c] pr-0.5 pt-0.5">
         &amp;
       </span>
     </div>
@@ -103,10 +103,10 @@ export function FloatingMusicButton({
         type="button"
         onClick={toggleMusic}
         aria-label={isPlayingMusic ? "Jeda musik latar" : "Putar musik latar"}
-        className="pointer-events-auto relative w-10 h-10 rounded-full bg-[#1a222c]/92 hover:bg-[#243952] text-white shadow-[0_6px_20px_rgba(20,32,48,0.32)] border border-white/25 flex items-center justify-center transition-all cursor-pointer active:scale-95"
+        className="pointer-events-auto relative w-10 h-10 rounded-full bg-[#4e1622]/95 hover:bg-[#6e1f2e] text-[#faf6ef] shadow-[0_6px_20px_rgba(54,16,24,0.34)] border border-[#d4be96]/45 flex items-center justify-center transition-all cursor-pointer active:scale-95"
       >
         {isPlayingMusic && (
-          <span className="absolute -inset-1 rounded-full border border-[#8fb6df]/70 animate-ping opacity-35 pointer-events-none" />
+          <span className="absolute -inset-1 rounded-full border border-[#8e9c74]/75 animate-ping opacity-35 pointer-events-none" />
         )}
         <svg
           className={`w-[18px] h-[18px] ${isPlayingMusic ? "animate-gentle-float" : "opacity-70"}`}
@@ -276,7 +276,7 @@ export function BottomNav({ activeSection, visible }: BottomNavProps) {
     >
       <div
         ref={scrollRef}
-        className="flex items-center gap-1 px-2 py-1.5 rounded-full bg-white/96 border border-[#c7ddf2]/90 shadow-[0_8px_22px_rgba(32,56,88,0.14)] overflow-x-auto no-scrollbar"
+        className="flex items-center gap-1 px-2 py-1.5 rounded-full bg-[#fdfbf7]/97 border border-[#cfd5c2] shadow-[0_8px_22px_rgba(58,20,28,0.15)] overflow-x-auto no-scrollbar"
       >
         {NAV_ITEMS.map((item) => {
           const isActive = activeSection === item.id;
@@ -290,8 +290,8 @@ export function BottomNav({ activeSection, visible }: BottomNavProps) {
               onClick={() => scrollToSection(item.id)}
               className={`flex-shrink-0 flex flex-col items-center justify-center min-w-[68px] px-2.5 py-1.5 rounded-full transition-all duration-250 cursor-pointer ${
                 isActive
-                  ? "bg-[#faf4e8] text-[#243952] font-semibold shadow-[0_2px_8px_rgba(36,57,82,0.08)]"
-                  : "text-[#6c8299] hover:text-[#243952] hover:bg-[#eef5fc]/65"
+                  ? "bg-[#f5e7ea] text-[#631a29] font-semibold shadow-[0_2px_8px_rgba(88,24,36,0.1)]"
+                  : "text-[#636f51] hover:text-[#5c1826] hover:bg-[#eef1e7]"
               }`}
             >
               <NavIcon type={item.icon} />

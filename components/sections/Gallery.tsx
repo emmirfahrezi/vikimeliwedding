@@ -29,9 +29,6 @@ interface GalleryProps {
   setSelectedImage: React.Dispatch<React.SetStateAction<number | null>>;
 }
 
-/**
- * Fine-Art Horizontal Swipeable Peek Carousel with frosted polaroid matte & Lightbox zoom.
- */
 export default function Gallery({ setSelectedImage }: GalleryProps) {
   const trackRef = useRef<HTMLDivElement | null>(null);
   const [activeIdx, setActiveIdx] = useState(0);
@@ -71,7 +68,7 @@ export default function Gallery({ setSelectedImage }: GalleryProps) {
       className="relative min-h-[82dvh] flex flex-col justify-center py-24 overflow-hidden"
       style={{
         background:
-          "linear-gradient(180deg, #eef4fb 0%, #dce9f7 48%, #d2e2f3 100%)",
+          "linear-gradient(180deg, #ebefe3 0%, #dfe5d4 48%, #d6dec8 100%)",
       }}
     >
       <div
@@ -79,26 +76,26 @@ export default function Gallery({ setSelectedImage }: GalleryProps) {
         className="absolute inset-0 pointer-events-none"
         style={{
           background:
-            "radial-gradient(circle at 50% 24%, rgba(255,255,255,0.68) 0%, rgba(255,255,255,0) 62%)",
+            "radial-gradient(circle at 50% 24%, rgba(255,253,248,0.68) 0%, rgba(255,253,248,0) 62%)",
         }}
       />
-      <ScrollReveal direction="up" className="px-6 mb-7 text-center">
+      <ScrollReveal direction="up" className="relative z-10 px-6 mb-7 text-center">
         <SectionEyebrow>Captured Moments</SectionEyebrow>
-        <h2 className="font-cormorant text-[38px] font-normal text-[#243952] text-halo mt-1">
+        <h2 className="font-cormorant text-[38px] font-normal text-[#5c1826] text-halo mt-1">
           Galeri
         </h2>
-        <p className="font-cormorant italic text-[14.5px] text-[#53708e] text-halo mt-0.5">
+        <p className="font-cormorant italic text-[14.5px] text-[#556343] text-halo mt-0.5">
           Geser atau ketuk foto untuk layar penuh
         </p>
       </ScrollReveal>
 
-      <ParallaxDrift speed={-10} className="relative w-full">
+      <ParallaxDrift speed={-10} className="relative z-10 w-full">
         {/* Floating Left Arrow */}
         <button
           type="button"
           onClick={() => scrollToSlide(activeIdx - 1)}
           aria-label="Foto sebelumnya"
-          className="absolute left-3 top-1/2 -translate-y-1/2 z-20 w-9 h-9 rounded-full bg-white/90 hover:bg-white border border-[#c3d9ef] shadow-[0_8px_20px_rgba(36,57,82,0.16)] text-[#243952] flex items-center justify-center transition-all cursor-pointer active:scale-95"
+          className="absolute left-3 top-1/2 -translate-y-1/2 z-20 w-9 h-9 rounded-full bg-[#fdfbf7]/95 hover:bg-white border border-[#c6ccb8] shadow-[0_8px_20px_rgba(58,20,28,0.16)] text-[#5c1826] flex items-center justify-center transition-all cursor-pointer active:scale-95"
         >
           <svg
             className="w-4 h-4"
@@ -120,7 +117,7 @@ export default function Gallery({ setSelectedImage }: GalleryProps) {
           type="button"
           onClick={() => scrollToSlide(activeIdx + 1)}
           aria-label="Foto berikutnya"
-          className="absolute right-3 top-1/2 -translate-y-1/2 z-20 w-9 h-9 rounded-full bg-white/90 hover:bg-white border border-[#c3d9ef] shadow-[0_8px_20px_rgba(36,57,82,0.16)] text-[#243952] flex items-center justify-center transition-all cursor-pointer active:scale-95"
+          className="absolute right-3 top-1/2 -translate-y-1/2 z-20 w-9 h-9 rounded-full bg-[#fdfbf7]/95 hover:bg-white border border-[#c6ccb8] shadow-[0_8px_20px_rgba(58,20,28,0.16)] text-[#5c1826] flex items-center justify-center transition-all cursor-pointer active:scale-95"
         >
           <svg
             className="w-4 h-4"
@@ -137,7 +134,7 @@ export default function Gallery({ setSelectedImage }: GalleryProps) {
           </svg>
         </button>
 
-        {/* Swipeable Horizontal Carousel Track with Fine-Art White Photo Matte */}
+        {/* Swipeable Horizontal Carousel Track */}
         <div
           ref={trackRef}
           onScroll={handleScroll}
@@ -148,9 +145,9 @@ export default function Gallery({ setSelectedImage }: GalleryProps) {
               key={src}
               type="button"
               onClick={() => setSelectedImage(idx)}
-              className="group relative flex-shrink-0 w-[72%] snap-center rounded-2xl p-2 bg-white/95 border border-white shadow-[0_10px_24px_rgba(36,57,82,0.13)] cursor-pointer focus:outline-none"
+              className="group relative flex-shrink-0 w-[72%] snap-center rounded-2xl p-2 bg-[#fffdfa]/96 border border-[#f2ece1] shadow-[0_10px_24px_rgba(58,20,28,0.14)] cursor-pointer focus:outline-none"
             >
-              <div className="relative w-full aspect-[3/4] rounded-xl overflow-hidden bg-[#d5e6f6]">
+              <div className="relative w-full aspect-[3/4] rounded-xl overflow-hidden bg-[#ebe6dc]">
                 <Image
                   src={src}
                   alt={`Galeri Momen ${idx + 1}`}
@@ -160,7 +157,7 @@ export default function Gallery({ setSelectedImage }: GalleryProps) {
                   sizes="(max-width: 430px) 72vw, 310px"
                   className="object-cover object-center photo-fineart"
                 />
-                <span className="absolute bottom-2.5 right-2.5 px-2.5 py-0.5 rounded-full bg-white/92 text-[9.5px] font-semibold tracking-[0.16em] text-[#2c4a6d]">
+                <span className="absolute bottom-2.5 right-2.5 px-2.5 py-0.5 rounded-full bg-[#fdfbf7]/94 text-[9.5px] font-semibold tracking-[0.16em] text-[#5c1826]">
                   {pad2(idx + 1)} / {pad2(total)}
                 </span>
               </div>
@@ -170,16 +167,16 @@ export default function Gallery({ setSelectedImage }: GalleryProps) {
 
         {/* Sleek Editorial Progress Indicator & Counter */}
         <div className="mt-5 px-10 flex items-center justify-center gap-3">
-          <span className="text-[10px] font-semibold tracking-[0.18em] text-[#3c5c80] tabular-nums">
+          <span className="text-[10px] font-semibold tracking-[0.18em] text-[#5c1826] tabular-nums">
             {pad2(activeIdx + 1)}
           </span>
-          <div className="flex-1 max-w-[160px] h-[3px] rounded-full bg-[#c6ddf2]/75 overflow-hidden">
+          <div className="flex-1 max-w-[160px] h-[3px] rounded-full bg-[#bfc8ad]/80 overflow-hidden">
             <div
-              className="h-full rounded-full bg-[#3d648f] transition-all duration-300"
+              className="h-full rounded-full bg-[#6e1f2e] transition-all duration-300"
               style={{ width: `${progressPct}%` }}
             />
           </div>
-          <span className="text-[10px] font-medium tracking-[0.18em] text-[#6d89a6] tabular-nums">
+          <span className="text-[10px] font-medium tracking-[0.18em] text-[#596645] tabular-nums">
             {pad2(total)}
           </span>
         </div>

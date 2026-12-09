@@ -28,21 +28,21 @@ export default function WeddingGift({
       className="relative px-5 py-24 overflow-hidden"
       style={{
         background:
-          "linear-gradient(180deg, #f7f5f0 0%, #f5f3ee 55%, #eaf2fa 100%)",
+          "linear-gradient(180deg, #f8f4ec 0%, #f6f3eb 55%, #ebefe3 100%)",
       }}
     >
       <div className="absolute inset-0 fine-paper-grain opacity-55 pointer-events-none" />
-      {/* Edge-Anchored Watercolor Peony Growing From Left Margin */}
+      {/* Edge-Anchored Maroon & Olive Watercolor Peony */}
       <ParallaxDrift
         speed={16}
         className="absolute pointer-events-none select-none z-0"
-        style={{ left: "-64px", top: "24px", width: "195px", opacity: 0.42 }}
+        style={{ left: "-64px", top: "24px", width: "195px", opacity: 0.44 }}
       >
         <Image
           src="/aset_gambar/floral-peony-ivory.webp"
           alt=""
-          width={520}
-          height={650}
+          width={420}
+          height={525}
           className="w-full h-auto object-contain"
           style={{ transform: "rotate(26deg)" }}
         />
@@ -52,28 +52,28 @@ export default function WeddingGift({
         <ScrollReveal direction="up">
           <div className="hydrangea-glass stationery-inner rounded-2xl px-6 py-8">
             <div className="text-center mb-6">
-              <p className="text-[10px] font-semibold tracking-[0.28em] uppercase text-[#5c7d9f]">
+              <p className="text-[10px] font-semibold tracking-[0.28em] uppercase text-[#5b6946]">
                 A Token of Love
               </p>
-              <h2 className="font-cormorant text-[35px] font-normal text-[#243952] mt-1">
+              <h2 className="font-cormorant text-[35px] font-normal text-[#5c1826] mt-1">
                 Wedding Gift
               </h2>
               <HydrangeaDivider className="my-3" />
-              <p className="font-cormorant italic text-[14.5px] leading-relaxed text-[#506b87]">
+              <p className="font-cormorant italic text-[14.5px] leading-relaxed text-[#5c534b]">
                 {WEDDING_DATA.gifts.introText}
               </p>
             </div>
 
             <div className="space-y-3">
               {/* Accordion 1: Amplop Digital */}
-              <div className="rounded-xl border border-[#c6dcf1] bg-white/75 overflow-hidden">
+              <div className="rounded-xl border border-[#d6d2c3] bg-white/85 overflow-hidden">
                 <button
                   type="button"
                   onClick={() => toggleGift("digital")}
-                  className="w-full flex items-center justify-between px-4 py-3.5 text-left cursor-pointer hover:bg-white/90 transition-colors"
+                  className="w-full flex items-center justify-between px-4 py-3.5 text-left cursor-pointer hover:bg-white transition-colors"
                 >
                   <div className="flex items-center gap-3">
-                    <span className="w-8 h-8 rounded-full bg-[#e5f0fb] text-[#355d89] flex items-center justify-center">
+                    <span className="w-8 h-8 rounded-full bg-[#f5e7ea] text-[#6e1f2e] flex items-center justify-center">
                       <svg
                         className="w-4 h-4"
                         fill="none"
@@ -86,16 +86,16 @@ export default function WeddingGift({
                       </svg>
                     </span>
                     <div>
-                      <p className="text-[12.5px] font-semibold text-[#243952]">
+                      <p className="text-[12.5px] font-semibold text-[#5c1826]">
                         Amplop Digital
                       </p>
-                      <p className="text-[10.5px] text-[#647e99]">
+                      <p className="text-[10.5px] text-[#616e4e]">
                         Transfer Rekening Bank
                       </p>
                     </div>
                   </div>
                   <svg
-                    className={`w-4 h-4 text-[#5d7b9b] transition-transform duration-300 ${
+                    className={`w-4 h-4 text-[#616e4e] transition-transform duration-300 ${
                       activeGift === "digital" ? "rotate-180" : ""
                     }`}
                     fill="none"
@@ -124,35 +124,21 @@ export default function WeddingGift({
                           key={acc.id}
                           className={`rounded-xl p-4 relative overflow-hidden border ${
                             index === 0
-                              ? "bg-gradient-to-br from-[#243c57] via-[#315175] to-[#476f9b] text-white border-[#7ca4cc]/40"
-                              : "bg-gradient-to-br from-[#eef5fc] via-[#e2effb] to-[#d2e4f6] text-[#243952] border-[#b7d1eb]"
+                              ? "bg-gradient-to-br from-[#521522] via-[#6b1e2e] to-[#81283a] text-white border-[#c4a975]/45"
+                              : "bg-gradient-to-br from-[#404e31] via-[#536240] to-[#63734d] text-white border-[#c4a975]/45"
                           }`}
                         >
                           <div className="flex items-center justify-between">
-                            <span
-                              className={`text-[10px] font-semibold tracking-[0.2em] uppercase ${
-                                index === 0 ? "text-[#c4dcf5]" : "text-[#58789a]"
-                              }`}
-                            >
+                            <span className="text-[10px] font-semibold tracking-[0.2em] uppercase text-[#e8d9be]">
                               {acc.bankName}
                             </span>
-                            <span
-                              className={`w-7 h-5 rounded-sm border ${
-                                index === 0
-                                  ? "border-white/30 bg-white/15"
-                                  : "border-[#8fb2d6]/50 bg-white/60"
-                              }`}
-                            />
+                            <span className="w-7 h-5 rounded-sm border border-[#e8d9be]/35 bg-white/12" />
                           </div>
 
-                          <p className="mt-4 font-mono text-[17px] tracking-[0.14em] font-semibold">
+                          <p className="mt-4 font-mono text-[17px] tracking-[0.14em] font-semibold text-white">
                             {acc.accountNumber}
                           </p>
-                          <p
-                            className={`mt-1 text-[11.5px] ${
-                              index === 0 ? "text-white/85" : "text-[#46617d]"
-                            }`}
-                          >
+                          <p className="mt-1 text-[11.5px] text-white/85">
                             a.n. {acc.accountHolder}
                           </p>
 
@@ -161,11 +147,7 @@ export default function WeddingGift({
                             onClick={() =>
                               handleCopy(acc.rawAccountNumber, acc.id)
                             }
-                            className={`mt-3.5 px-3.5 py-1.5 rounded-lg text-[10.5px] font-semibold tracking-[0.12em] uppercase transition-all cursor-pointer ${
-                              index === 0
-                                ? "bg-white/18 hover:bg-white/28 text-white border border-white/25"
-                                : "bg-white/90 hover:bg-white text-[#243952] border border-[#aac6e3]"
-                            }`}
+                            className="mt-3.5 px-3.5 py-1.5 rounded-lg text-[10.5px] font-semibold tracking-[0.12em] uppercase transition-all cursor-pointer bg-white/16 hover:bg-white/26 text-white border border-white/25"
                           >
                             {copiedId === acc.id
                               ? "✓ Tersalin"
@@ -179,14 +161,14 @@ export default function WeddingGift({
               </div>
 
               {/* Accordion 2: Kirim Kado Fisik */}
-              <div className="rounded-xl border border-[#c6dcf1] bg-white/75 overflow-hidden">
+              <div className="rounded-xl border border-[#d6d2c3] bg-white/85 overflow-hidden">
                 <button
                   type="button"
                   onClick={() => toggleGift("physical")}
-                  className="w-full flex items-center justify-between px-4 py-3.5 text-left cursor-pointer hover:bg-white/90 transition-colors"
+                  className="w-full flex items-center justify-between px-4 py-3.5 text-left cursor-pointer hover:bg-white transition-colors"
                 >
                   <div className="flex items-center gap-3">
-                    <span className="w-8 h-8 rounded-full bg-[#e5f0fb] text-[#355d89] flex items-center justify-center">
+                    <span className="w-8 h-8 rounded-full bg-[#edf1e5] text-[#4e5c3b] flex items-center justify-center">
                       <svg
                         className="w-4 h-4"
                         fill="none"
@@ -199,16 +181,16 @@ export default function WeddingGift({
                       </svg>
                     </span>
                     <div>
-                      <p className="text-[12.5px] font-semibold text-[#243952]">
+                      <p className="text-[12.5px] font-semibold text-[#5c1826]">
                         Kirim Kado Fisik
                       </p>
-                      <p className="text-[10.5px] text-[#647e99]">
+                      <p className="text-[10.5px] text-[#616e4e]">
                         Alamat Pengiriman Hadiah
                       </p>
                     </div>
                   </div>
                   <svg
-                    className={`w-4 h-4 text-[#5d7b9b] transition-transform duration-300 ${
+                    className={`w-4 h-4 text-[#616e4e] transition-transform duration-300 ${
                       activeGift === "physical" ? "rotate-180" : ""
                     }`}
                     fill="none"
@@ -232,16 +214,16 @@ export default function WeddingGift({
                 >
                   <div className="overflow-hidden">
                     <div className="px-4 pb-4 pt-1">
-                      <div className="rounded-xl bg-[#f3f8fd] border border-[#c9dff3] p-4 text-center">
-                        <p className="text-[13px] font-semibold text-[#243952]">
+                      <div className="rounded-xl bg-[#f6f4ed] border border-[#dad5c5] p-4 text-center">
+                        <p className="text-[13px] font-semibold text-[#5c1826]">
                           {WEDDING_DATA.gifts.physicalGift.recipientName}
                         </p>
                         {WEDDING_DATA.gifts.physicalGift.phone && (
-                          <p className="text-[11.5px] text-[#5c7894] mt-0.5">
+                          <p className="text-[11.5px] text-[#5e6b4a] mt-0.5">
                             {WEDDING_DATA.gifts.physicalGift.phone}
                           </p>
                         )}
-                        <p className="mt-2 text-[12px] leading-relaxed text-[#4f6780]">
+                        <p className="mt-2 text-[12px] leading-relaxed text-[#574f48]">
                           {WEDDING_DATA.gifts.physicalGift.address}
                         </p>
                         <button

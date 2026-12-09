@@ -1,5 +1,5 @@
 // ============================================================================
-// DATA KLIEN UNDANGAN PERNIKAHAN (HYDRANGEA EDITION — MELI & ACOK)
+// DATA KLIEN UNDANGAN PERNIKAHAN (MAROON & OLIVE EDITION — MELI & ACOK)
 // ============================================================================
 
 export const WEDDING_DATA = {
@@ -71,7 +71,7 @@ export const WEDDING_DATA = {
       romanNumeral: "II",
       title: "RESEPSI",
       dayDate: "Sabtu, 26 Desember 2026",
-      time: "14.00 WIB – Selesai",
+      time: "13.00 WIB – Selesai",
       venue: "Kediaman Mempelai Wanita",
       address:
         "Jl. Tanjung Uban, RT 02 / RW 01, No. 20 Gang Asoka, Sri Bintan, Teluk Sebong, Pulau Bintan",
@@ -157,7 +157,7 @@ export const WEDDING_DATA = {
   closing: {
     message:
       "Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir untuk memberikan doa restu. Terima kasih telah menjadi bagian dari kisah indah kami.",
-    brandLabel: "Hydrangea Watercolor Edition",
+    brandLabel: "Maroon & Olive Botanical Edition",
     studioName: "Aksenraras & Subahgroup",
   },
 

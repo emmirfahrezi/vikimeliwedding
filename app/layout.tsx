@@ -64,7 +64,7 @@ export default function RootLayout({
       lang="id"
       className={`${cormorant.variable} ${pinyonScript.variable} ${plusJakarta.variable} ${cinzel.variable} antialiased overflow-x-clip scroll-smooth`}
     >
-      <body className="min-h-dvh bg-[#e9edf5] text-[#243952] flex flex-col font-jakarta overflow-x-clip">
+      <body className="min-h-dvh bg-[#edece5] text-[#3a1f24] flex flex-col font-jakarta overflow-x-clip">
         {children}
       </body>
     </html>
