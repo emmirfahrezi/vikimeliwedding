@@ -43,6 +43,7 @@ export default function Cover({
               alt={`Foto Mempelai ${WEDDING_DATA.coupleShort}`}
               fill
               priority
+              unoptimized
               sizes="(max-width: 430px) 100vw, 430px"
               className="object-cover photo-fineart"
               style={{ objectPosition: "50% 24%" }}
