@@ -6,6 +6,7 @@ import ScrollReveal, { ParallaxDrift } from "../ui/ScrollReveal";
 import { SectionEyebrow } from "../ui/VintageOrnaments";
 
 export const GALLERY_IMAGES = [
+  "/aset_gambar/meliviki24.jpeg",
   "/aset_gambar/meliviki5.jpeg",
   "/aset_gambar/meliviki20.jpeg",
   "/aset_gambar/meliviki4.jpeg",

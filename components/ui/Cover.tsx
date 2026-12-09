@@ -39,13 +39,13 @@ export default function Cover({
         >
           <div className="relative w-full h-full animate-cover-kenburns">
             <Image
-              src="/aset_gambar/meliviki24.jpeg"
+              src="/aset_gambar/openingmeliviki.jpeg"
               alt={`Foto Mempelai ${WEDDING_DATA.coupleShort}`}
               fill
               priority
               sizes="(max-width: 430px) 100vw, 430px"
               className="object-cover photo-fineart"
-              style={{ objectPosition: "50% 22%" }}
+              style={{ objectPosition: "50% 24%" }}
             />
           </div>
 
