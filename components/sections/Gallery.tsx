@@ -12,7 +12,6 @@ export const GALLERY_IMAGES = [
   "/aset_gambar/meliviki4.jpeg",
   "/aset_gambar/meliviki2.jpeg",
   "/aset_gambar/meliviki7.jpeg",
-  "/aset_gambar/meliviki13.jpeg",
   "/aset_gambar/meliviki3.jpeg",
   "/aset_gambar/meliviki14.jpeg",
   "/aset_gambar/meliviki9.jpeg",
