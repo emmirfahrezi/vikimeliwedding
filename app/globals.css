@@ -1,26 +1,344 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --hydrangea-mist: #eef5fc;
+  --hydrangea-powder: #d5e6f6;
+  --hydrangea-sky: #9ec0e2;
+  --hydrangea-blue: #6590c2;
+  --hydrangea-navy: #243952;
+  --hydrangea-slate: #4f6780;
+  --hydrangea-muted: #7188a1;
+  --hydrangea-cream: #faf6ee;
+  --hydrangea-champagne: #c8b896;
+  --hydrangea-border: rgba(169, 198, 228, 0.55);
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+/* Typography Utilities */
+.font-cormorant {
+  font-family: var(--font-cormorant), Georgia, serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+.font-pinyon,
+.font-alex-brush {
+  font-family: var(--font-pinyon), cursive;
+}
+
+.font-jakarta,
+.font-montserrat {
+  font-family: var(--font-jakarta), system-ui, -apple-system, sans-serif;
+}
+
+.font-cinzel {
+  font-family: var(--font-cinzel), Georgia, serif;
+}
+
+/* Fine-Art Luminous Pearl Frosted Stationery Card */
+.hydrangea-glass {
+  position: relative;
+  background: linear-gradient(
+    165deg,
+    rgba(255, 255, 255, 0.88) 0%,
+    rgba(247, 251, 255, 0.76) 55%,
+    rgba(238, 246, 254, 0.72) 100%
+  );
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.92);
+  box-shadow:
+    0 16px 42px rgba(36, 57, 82, 0.09),
+    0 2px 10px rgba(90, 134, 182, 0.06),
+    inset 0 1px 0 rgba(255, 255, 255, 0.96);
+}
+
+/* Subtle Inner Double-Hairline Stationery Border */
+.stationery-inner {
+  box-shadow: inset 0 0 0 1px rgba(173, 199, 226, 0.38);
+}
+
+.hydrangea-glass-soft {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.74) 0%,
+    rgba(242, 248, 255, 0.54) 100%
+  );
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.78);
+  box-shadow: 0 10px 30px rgba(36, 57, 82, 0.07);
+}
+
+/* Soft Editorial Film Grading for Harmonized Photos */
+.photo-fineart {
+  filter: saturate(0.92) contrast(1.02) brightness(1.02);
+}
+
+/* Frosted Stationery Buttons */
+.hydrangea-btn {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.95) 0%,
+    rgba(239, 246, 253, 0.86) 100%
+  );
+  border: 1px solid rgba(154, 187, 222, 0.78);
+  color: #243952;
+  box-shadow:
+    0 6px 18px rgba(36, 57, 82, 0.09),
+    inset 0 1px 0 rgba(255, 255, 255, 0.98);
+  transition: all 280ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.hydrangea-btn:hover {
+  background: #ffffff;
+  border-color: #6590c2;
+  transform: translateY(-1.5px);
+  box-shadow: 0 10px 26px rgba(36, 57, 82, 0.14);
+}
+
+.hydrangea-btn:active {
+  transform: translateY(0) scale(0.98);
+}
+
+.hydrangea-btn-primary {
+  background: linear-gradient(135deg, #27405d 0%, #3a5c83 55%, #4a729e 100%);
+  border: 1px solid rgba(196, 219, 242, 0.45);
+  color: #f7fbff;
+  box-shadow:
+    0 10px 24px rgba(36, 57, 82, 0.22),
+    inset 0 1px 0 rgba(255, 255, 255, 0.22);
+  transition: all 280ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.hydrangea-btn-primary:hover {
+  background: linear-gradient(135deg, #1f354e 0%, #325276 60%, #436992 100%);
+  transform: translateY(-1.5px);
+  box-shadow: 0 14px 28px rgba(36, 57, 82, 0.28);
+}
+
+/* Soft Watercolor Text Glow for Airy Readability Over Scenery */
+.text-halo {
+  text-shadow:
+    0 1px 16px rgba(246, 250, 255, 0.95),
+    0 0 28px rgba(255, 255, 255, 0.88);
+}
+
+/* Subtle Cotton Paper Grain Overlay */
+.fine-paper-grain {
+  background-image: radial-gradient(
+      rgba(124, 158, 194, 0.08) 0.75px,
+      transparent 0.75px
+    ),
+    radial-gradient(rgba(255, 255, 255, 0.35) 0.75px, transparent 0.75px);
+  background-size: 26px 26px;
+  background-position: 0 0, 13px 13px;
+}
+
+/* Botanical Parallax & Breeze Animations */
+@keyframes wisteriaSway {
+  0%,
+  100% {
+    transform: translate3d(-8px, 0px, 0) rotate(-2.2deg) scale(1.02);
+  }
+  50% {
+    transform: translate3d(10px, 6px, 0) rotate(2.1deg) scale(1.04);
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@keyframes hydrangeaBreathe {
+  0%,
+  100% {
+    transform: translate3d(-8px, 4px, 0) rotate(-1.2deg) scale(1.02);
+  }
+  50% {
+    transform: translate3d(9px, -6px, 0) rotate(1.3deg) scale(1.05);
+  }
+}
+
+@keyframes hydrangeaFloatAlt {
+  0%,
+  100% {
+    transform: translate3d(6px, -4px, 0) rotate(1.4deg) scale(1.01);
+  }
+  50% {
+    transform: translate3d(-7px, 5px, 0) rotate(-1.5deg) scale(1.04);
+  }
+}
+
+@keyframes petalFloat {
+  0% {
+    transform: translate3d(-10px, -12%, 0) rotate(0deg) scale(0.9);
+    opacity: 0;
+  }
+  16% {
+    opacity: 0.62;
+  }
+  50% {
+    transform: translate3d(18px, 48vh, 0) rotate(125deg) scale(1.05);
+  }
+  85% {
+    opacity: 0.45;
+  }
+  100% {
+    transform: translate3d(-6px, 110vh, 0) rotate(260deg) scale(0.88);
+    opacity: 0;
+  }
+}
+
+@keyframes sunbeamPulse {
+  0%,
+  100% {
+    opacity: 0.38;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.62;
+    transform: scale(1.06);
+  }
+}
+
+@keyframes shimmerSweep {
+  0% {
+    transform: translateX(-120%) skewX(-18deg);
+  }
+  100% {
+    transform: translateX(220%) skewX(-18deg);
+  }
+}
+
+@keyframes gentleFloat {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes spinSlow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-wisteria-sway {
+  transform-origin: top center;
+  animation: wisteriaSway 5.6s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-hydrangea-breathe {
+  transform-origin: bottom center;
+  animation: hydrangeaBreathe 6.4s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-hydrangea-alt {
+  transform-origin: bottom left;
+  animation: hydrangeaFloatAlt 7.2s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-sunbeam {
+  animation: sunbeamPulse 9s ease-in-out infinite;
+}
+
+.animate-gentle-float {
+  animation: gentleFloat 3.6s ease-in-out infinite;
+}
+
+.animate-fadeIn {
+  animation: fadeIn 0.35s ease-out forwards;
+}
+
+@keyframes coverKenBurns {
+  0% {
+    transform: scale(1.02) translate3d(0, 0, 0);
+  }
+  50% {
+    transform: scale(1.09) translate3d(0, -1.2%, 0);
+  }
+  100% {
+    transform: scale(1.02) translate3d(0, 0, 0);
+  }
+}
+
+.animate-cover-kenburns {
+  animation: coverKenBurns 16s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-spin-slow {
+  animation: spinSlow 14s linear infinite;
+}
+
+/* Scroll Reveal Transitions */
+.reveal-init {
+  opacity: 0;
+  transition:
+    opacity 860ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 860ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+
+.reveal-up {
+  transform: translate3d(0, 26px, 0);
+}
+
+.reveal-down {
+  transform: translate3d(0, -24px, 0);
+}
+
+.reveal-left {
+  transform: translate3d(-24px, 0, 0);
+}
+
+.reveal-right {
+  transform: translate3d(24px, 0, 0);
+}
+
+.reveal-zoom {
+  transform: scale(0.95);
+}
+
+.reveal-active {
+  opacity: 1 !important;
+  transform: translate3d(0, 0, 0) scale(1) !important;
+}
+
+/* Hide Horizontal Scrollbar on Pill Nav & Gallery Track */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Custom Subtle Desktop Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #e6eef7;
+}
+::-webkit-scrollbar-thumb {
+  background: #9bb8d6;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #6f96c2;
 }
