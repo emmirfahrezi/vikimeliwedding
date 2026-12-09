@@ -66,7 +66,7 @@ export default function LightboxModal({
 
   return (
     <div
-      className="fixed inset-0 z-50 bg-[#142233]/92 backdrop-blur-md overscroll-none flex flex-col justify-between text-[#f2f7fc]"
+      className="fixed inset-0 z-50 bg-[#142233]/96 overscroll-none flex flex-col justify-between text-[#f2f7fc]"
       onClick={() => setSelectedImage(null)}
     >
       {/* Top Bar */}

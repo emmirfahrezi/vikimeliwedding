@@ -17,7 +17,7 @@ export function MonogramCrest({
   const txt = size === "sm" ? "text-[17px]" : "text-[23px]";
   return (
     <div
-      className={`relative inline-flex items-center justify-center ${dim} rounded-full bg-white/65 backdrop-blur-sm border border-[#b9d3ec]/80 shadow-[0_6px_22px_rgba(36,57,82,0.09)] ${className}`}
+      className={`relative inline-flex items-center justify-center ${dim} rounded-full bg-white/90 border border-[#b9d3ec]/85 shadow-[0_6px_18px_rgba(36,57,82,0.08)] ${className}`}
     >
       {/* Subtle inner double hairline pearl ring */}
       <span className="absolute inset-1.5 rounded-full border border-[#c8b896]/55 pointer-events-none" />
@@ -76,7 +76,7 @@ export function SectionEyebrow({
 export function CalligraphicAmpersand({ className = "" }: { className?: string }) {
   return (
     <div
-      className={`inline-flex items-center justify-center w-11 h-11 rounded-full bg-white/70 border border-[#bfd7ee]/80 shadow-[0_4px_16px_rgba(36,57,82,0.08)] backdrop-blur-sm ${className}`}
+      className={`inline-flex items-center justify-center w-11 h-11 rounded-full bg-white/92 border border-[#bfd7ee]/85 shadow-[0_4px_14px_rgba(36,57,82,0.08)] ${className}`}
     >
       <span className="font-pinyon text-[30px] leading-none text-[#6e98c6] pr-0.5 pt-0.5">
         &amp;
@@ -276,7 +276,7 @@ export function BottomNav({ activeSection, visible }: BottomNavProps) {
     >
       <div
         ref={scrollRef}
-        className="flex items-center gap-1 px-2 py-1.5 rounded-full bg-white/90 backdrop-blur-md border border-[#c7ddf2]/80 shadow-[0_10px_30px_rgba(32,56,88,0.16)] overflow-x-auto no-scrollbar"
+        className="flex items-center gap-1 px-2 py-1.5 rounded-full bg-white/96 border border-[#c7ddf2]/90 shadow-[0_8px_22px_rgba(32,56,88,0.14)] overflow-x-auto no-scrollbar"
       >
         {NAV_ITEMS.map((item) => {
           const isActive = activeSection === item.id;

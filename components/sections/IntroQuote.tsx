@@ -77,7 +77,7 @@ export default function IntroQuote({
             <span className="text-[9px] font-semibold tracking-[0.26em] uppercase">
               Gulir ke Bawah
             </span>
-            <span className="w-5 h-8 rounded-full border border-[#6c92ba]/65 bg-white/62 backdrop-blur-sm flex items-start justify-center p-1 shadow-sm">
+            <span className="w-5 h-8 rounded-full border border-[#6c92ba]/65 bg-white/85 flex items-start justify-center p-1 shadow-sm">
               <span className="w-1 h-2 rounded-full bg-[#4a7099] animate-bounce" />
             </span>
           </a>

@@ -76,7 +76,7 @@ export default function LoveStory() {
                       <span
                         className={`absolute top-2.5 ${
                           isRight ? "right-2.5" : "left-2.5"
-                        } px-3 py-0.5 rounded-full bg-white/90 backdrop-blur-sm border border-[#c6dcf1]/80 text-[10px] font-semibold tracking-[0.16em] text-[#325884] shadow-xs`}
+                        } px-3 py-0.5 rounded-full bg-white/95 border border-[#c6dcf1]/80 text-[10px] font-semibold tracking-[0.16em] text-[#325884] shadow-xs`}
                       >
                         {story.year}
                       </span>

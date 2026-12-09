@@ -87,13 +87,13 @@ export default function CountDate({ handleAddToCalendar }: CountDateProps) {
         {/* Translucent Moonlit Medallion Days Counter */}
         <ScrollReveal direction="zoom" delay={120} className="mt-6">
           <div
-            className="inline-flex flex-col items-center justify-center w-40 h-40 rounded-full backdrop-blur-md"
+            className="inline-flex flex-col items-center justify-center w-40 h-40 rounded-full"
             style={{
               background:
-                "linear-gradient(180deg, rgba(255,255,255,0.14) 0%, rgba(186,214,244,0.06) 100%)",
+                "linear-gradient(180deg, rgba(255,255,255,0.15) 0%, rgba(186,214,244,0.07) 100%)",
               border: "1px solid rgba(206, 226, 247, 0.34)",
               boxShadow:
-                "0 14px 36px rgba(10, 22, 36, 0.35), inset 0 0 0 5px rgba(200, 184, 150, 0.14)",
+                "0 12px 28px rgba(10, 22, 36, 0.32), inset 0 0 0 5px rgba(200, 184, 150, 0.14)",
             }}
           >
             <span
@@ -118,10 +118,10 @@ export default function CountDate({ handleAddToCalendar }: CountDateProps) {
             ].map((item) => (
               <div
                 key={item.label}
-                className="rounded-2xl py-3 px-2 flex flex-col items-center backdrop-blur-sm"
+                className="rounded-2xl py-3 px-2 flex flex-col items-center"
                 style={{
-                  background: "rgba(255, 255, 255, 0.08)",
-                  border: "1px solid rgba(196, 220, 244, 0.22)",
+                  background: "rgba(255, 255, 255, 0.1)",
+                  border: "1px solid rgba(196, 220, 244, 0.24)",
                 }}
               >
                 <span className="font-cormorant text-[28px] leading-none text-white tabular-nums">

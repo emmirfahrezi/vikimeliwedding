@@ -148,17 +148,19 @@ export default function Gallery({ setSelectedImage }: GalleryProps) {
               key={src}
               type="button"
               onClick={() => setSelectedImage(idx)}
-              className="group relative flex-shrink-0 w-[72%] snap-center rounded-2xl p-2 bg-white/90 backdrop-blur-sm border border-white shadow-[0_16px_38px_rgba(36,57,82,0.16)] cursor-pointer focus:outline-none transition-transform duration-500 hover:-translate-y-1"
+              className="group relative flex-shrink-0 w-[72%] snap-center rounded-2xl p-2 bg-white/95 border border-white shadow-[0_10px_24px_rgba(36,57,82,0.13)] cursor-pointer focus:outline-none"
             >
               <div className="relative w-full aspect-[3/4] rounded-xl overflow-hidden bg-[#d5e6f6]">
                 <Image
                   src={src}
                   alt={`Galeri Momen ${idx + 1}`}
                   fill
+                  loading={idx < 2 ? "eager" : "lazy"}
+                  decoding="async"
                   sizes="(max-width: 430px) 72vw, 310px"
-                  className="object-cover object-center photo-fineart transition-transform duration-700 group-hover:scale-105"
+                  className="object-cover object-center photo-fineart"
                 />
-                <span className="absolute bottom-2.5 right-2.5 px-2.5 py-0.5 rounded-full bg-white/88 backdrop-blur-sm text-[9.5px] font-semibold tracking-[0.16em] text-[#2c4a6d]">
+                <span className="absolute bottom-2.5 right-2.5 px-2.5 py-0.5 rounded-full bg-white/92 text-[9.5px] font-semibold tracking-[0.16em] text-[#2c4a6d]">
                   {pad2(idx + 1)} / {pad2(total)}
                 </span>
               </div>

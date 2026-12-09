@@ -84,11 +84,11 @@ export default function GroomBride() {
           {/* Upper-Left Bride Polaroid Card */}
           <ParallaxDrift speed={-18} className="w-[63%] max-w-[248px] self-start">
             <ScrollReveal direction="left" delay={80}>
-              <article className="relative bg-white/95 backdrop-blur-md p-2.5 pb-4 rounded-xl border border-white shadow-[0_18px_44px_rgba(36,57,82,0.15)] -rotate-[1.6deg] hover:rotate-0 hover:-translate-y-1 transition-all duration-500">
+              <article className="relative bg-white/97 p-2.5 pb-4 rounded-xl border border-white shadow-[0_12px_28px_rgba(36,57,82,0.13)] -rotate-[1.6deg] hover:rotate-0 hover:-translate-y-1 transition-transform duration-300">
                 {/* Delicate Translucent Vellum Washi Tape */}
                 <span
                   aria-hidden="true"
-                  className="absolute -top-2.5 left-1/2 -translate-x-1/2 w-14 h-4 rounded-sm bg-[#e7f1fb]/75 border border-white/85 backdrop-blur-sm shadow-xs rotate-[1.5deg] pointer-events-none"
+                  className="absolute -top-2.5 left-1/2 -translate-x-1/2 w-14 h-4 rounded-sm bg-[#e7f1fb]/85 border border-white/90 rotate-[1.5deg] pointer-events-none"
                 />
 
                 <div className="relative w-full aspect-[4/5] rounded-lg overflow-hidden bg-[#dbe9f6] ring-1 ring-[#c8def2]/70">
@@ -132,11 +132,11 @@ export default function GroomBride() {
             className="w-[64%] max-w-[252px] self-end mt-4"
           >
             <ScrollReveal direction="right" delay={180}>
-              <article className="relative bg-white/95 backdrop-blur-md p-2.5 pb-4 rounded-xl border border-white shadow-[0_18px_44px_rgba(36,57,82,0.16)] rotate-[1.6deg] hover:rotate-0 hover:-translate-y-1 transition-all duration-500">
+              <article className="relative bg-white/97 p-2.5 pb-4 rounded-xl border border-white shadow-[0_12px_28px_rgba(36,57,82,0.14)] rotate-[1.6deg] hover:rotate-0 hover:-translate-y-1 transition-transform duration-300">
                 {/* Delicate Translucent Vellum Washi Tape */}
                 <span
                   aria-hidden="true"
-                  className="absolute -top-2.5 left-1/2 -translate-x-1/2 w-14 h-4 rounded-sm bg-[#e7f1fb]/75 border border-white/85 backdrop-blur-sm shadow-xs -rotate-[2deg] pointer-events-none"
+                  className="absolute -top-2.5 left-1/2 -translate-x-1/2 w-14 h-4 rounded-sm bg-[#e7f1fb]/85 border border-white/90 -rotate-[2deg] pointer-events-none"
                 />
 
                 <div className="relative w-full aspect-[4/5] rounded-lg overflow-hidden bg-[#dbe9f6] ring-1 ring-[#c8def2]/70">
