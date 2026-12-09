@@ -64,8 +64,7 @@ export const WEDDING_DATA = {
       venue: "Kediaman Mempelai Wanita",
       address:
         "Jl. Tanjung Uban, RT 02 / RW 01, No. 20 Gang Asoka, Sri Bintan, Teluk Sebong, Pulau Bintan",
-      mapsUrl:
-        "https://maps.google.com/?q=Gang+Asoka+Sri+Bintan+Teluk+Sebong+Pulau+Bintan",
+      mapsUrl: "https://www.google.com/maps?q=1.119611,104.437889",
     },
     resepsi: {
       romanNumeral: "II",
@@ -75,16 +74,14 @@ export const WEDDING_DATA = {
       venue: "Kediaman Mempelai Wanita",
       address:
         "Jl. Tanjung Uban, RT 02 / RW 01, No. 20 Gang Asoka, Sri Bintan, Teluk Sebong, Pulau Bintan",
-      mapsUrl:
-        "https://maps.google.com/?q=Gang+Asoka+Sri+Bintan+Teluk+Sebong+Pulau+Bintan",
+      mapsUrl: "https://www.google.com/maps?q=1.119611,104.437889",
     },
     mapsEmbedUrl:
-      "https://www.google.com/maps?q=Sri+Bintan,+Teluk+Sebong,+Kabupaten+Bintan,+Kepulauan+Riau&hl=id&z=15&output=embed",
+      "https://www.google.com/maps?q=1.119611,104.437889&hl=id&z=16&output=embed",
     primaryVenueTitle: "Kediaman Mempelai Wanita",
     primaryLocationLabel:
       "Jl. Tanjung Uban, RT 02 / RW 01, No. 20 Gang Asoka, Sri Bintan, Teluk Sebong, Pulau Bintan",
-    primaryMapsUrl:
-      "https://maps.google.com/?q=Gang+Asoka+Sri+Bintan+Teluk+Sebong+Pulau+Bintan",
+    primaryMapsUrl: "https://www.google.com/maps?q=1.119611,104.437889",
   },
 
   // 4 Babak Love Story
