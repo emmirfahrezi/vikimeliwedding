@@ -6,7 +6,7 @@ import ScrollReveal, { ParallaxDrift } from "../ui/ScrollReveal";
 import { SectionEyebrow } from "../ui/VintageOrnaments";
 
 const REMAINING_EXTRA_NUMS = [
-  25, 26, 28, 29, 30, 31, 32, 33, 34, 36, 37, 39, 40, 41, 42, 43, 44, 45, 46,
+  25, 26, 28, 29, 30, 31, 32, 33, 34, 36, 37, 39, 40, 41, 42, 44, 45, 46,
   47, 48, 49, 50, 51, 52, 53, 54, 55, 57, 59, 60, 61, 62, 63, 64, 67, 68, 69,
   71, 72, 74, 75,
 ];
@@ -29,7 +29,6 @@ export const GALLERY_IMAGES = [
   "/aset_gambar/meliviki19.jpeg",
   "/aset_gambar/meliviki8.jpeg",
   "/aset_gambar/meliviki16.jpeg",
-  "/aset_gambar/meliviki22.jpeg",
   "/aset_gambar/meliviki10.jpeg",
   "/aset_gambar/meliviki21.jpeg",
   ...EXTRA_WA_PHOTOS,
