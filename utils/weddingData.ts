@@ -110,6 +110,10 @@ export const WEDDING_DATA = {
         "/aset_gambar/story-pacaran-3.jpeg",
         "/aset_gambar/story-pacaran-2.jpeg",
         "/aset_gambar/story-pacaran-1.jpeg",
+        "/aset_gambar/story-pacaran-4.jpeg",
+        "/aset_gambar/story-pacaran-5.jpeg",
+        "/aset_gambar/story-pacaran-6.jpeg",
+        "/aset_gambar/story-pacaran-7.jpeg",
       ],
     },
     {
