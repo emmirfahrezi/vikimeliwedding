@@ -100,9 +100,21 @@ export default function LightboxModal({
           type="button"
           onClick={() => setSelectedImage(null)}
           aria-label="Tutup galeri"
-          className="w-9 h-9 rounded-full border border-[#c4a975]/45 bg-[#5a1a27]/80 hover:bg-[#752233] text-white flex items-center justify-center text-xl leading-none transition-colors cursor-pointer"
+          className="w-9 h-9 rounded-full border border-[#c4a975]/45 bg-[#5a1a27]/80 hover:bg-[#752233] text-white flex items-center justify-center transition-colors cursor-pointer"
         >
-          &times;
+          <svg
+            className="w-4 h-4"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth={2}
+            viewBox="0 0 24 24"
+          >
+            <path
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              d="M6 6l12 12M18 6L6 18"
+            />
+          </svg>
         </button>
       </div>
 
