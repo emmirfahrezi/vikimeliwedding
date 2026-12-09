@@ -84,39 +84,63 @@ export const WEDDING_DATA = {
     primaryMapsUrl: "https://www.google.com/maps?q=1.119611,104.437889",
   },
 
-  // 4 Babak Love Story
+  // 4 Babak Love Story (sesuai koleksi foto asli Meli & Acok)
   loveStory: [
     {
-      year: "2021",
-      chapter: "Babak I",
-      title: "Pertemuan Pertama",
+      year: "Babak I",
+      chapter: "Awal Kisah",
+      title: "Awal Bertemu",
       description:
-        "Di sebuah sore yang teduh, percakapan sederhana pertama kami mengalir begitu alami — seakan waktu sengaja melambat untuk mempertemukan dua hati.",
-      image: "/aset_gambar/meliviki6.jpeg",
+        "Dari pertemuan sederhana yang tak disangka, obrolan ringan dan senyum hangat perlahan menjadi awal dari cerita panjang yang selalu kami syukuri.",
+      image: "/aset_gambar/story-awal-1.jpeg",
+      images: [
+        "/aset_gambar/story-awal-1.jpeg",
+        "/aset_gambar/story-awal-2.jpeg",
+        "/aset_gambar/story-awal-3.jpeg",
+      ],
     },
     {
-      year: "2023",
-      chapter: "Babak II",
-      title: "Tumbuh Bersama",
+      year: "Babak II",
+      chapter: "Tumbuh Bersama",
+      title: "Waktu Pacaran",
       description:
-        "Melewati musim demi musim dengan tawa, perjalanan kecil, dan saling menguatkan dalam setiap langkah hingga menemukan makna pulang yang sesungguhnya.",
-      image: "/aset_gambar/meliviki15.jpeg",
+        "Melewati hari demi hari penuh tawa, cerita sederhana di setiap sudut waktu, hingga saling menguatkan dan menemukan arti pulang yang sesungguhnya.",
+      image: "/aset_gambar/story-pacaran-3.jpeg",
+      images: [
+        "/aset_gambar/story-pacaran-3.jpeg",
+        "/aset_gambar/story-pacaran-2.jpeg",
+        "/aset_gambar/story-pacaran-1.jpeg",
+      ],
     },
     {
-      year: "2025",
-      chapter: "Babak III",
-      title: "Janji & Lamaran",
+      year: "Babak III",
+      chapter: "Ikatan Janji",
+      title: "Waktu Lamaran",
       description:
-        "Diiringi doa hangat kedua keluarga besar, sebuah niat tulus pun diikrarkan untuk melangkah lebih dekat menuju ikatan suci dengan penuh syukur.",
-      image: "/aset_gambar/meliviki11.jpeg",
+        "Dengan restu hangat kedua keluarga besar, sebuah niat tulus pun diikat melalui cincin lamaran — melangkah lebih dekat menuju ikatan suci pernikahan.",
+      image: "/aset_gambar/story-lamaran-4.jpeg",
+      images: [
+        "/aset_gambar/story-lamaran-4.jpeg",
+        "/aset_gambar/story-lamaran-1.jpeg",
+        "/aset_gambar/story-lamaran-2.jpeg",
+        "/aset_gambar/story-lamaran-6.jpeg",
+        "/aset_gambar/story-lamaran-5.jpeg",
+        "/aset_gambar/story-lamaran-3.jpeg",
+      ],
     },
     {
       year: "2026",
       chapter: "Babak IV",
       title: "Menuju Pernikahan",
       description:
-        "Kini kami bersiap memulai babak baru bersama keluarga dan orang-orang terdekat dalam naungan cinta dan keberkahan.",
+        "Kini hari bahagia yang kami nantikan telah tiba. Dengan mengucap bismillah, kami siap merangkai babak baru kehidupan bersama dalam naungan cinta dan keberkahan.",
       image: "/aset_gambar/meliviki23.jpeg",
+      images: [
+        "/aset_gambar/meliviki23.jpeg",
+        "/aset_gambar/meliviki11.jpeg",
+        "/aset_gambar/meliviki15.jpeg",
+        "/aset_gambar/meliviki6.jpeg",
+      ],
     },
   ],
 
