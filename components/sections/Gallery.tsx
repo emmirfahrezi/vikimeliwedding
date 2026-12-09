@@ -17,6 +17,8 @@ const EXTRA_WA_PHOTOS = REMAINING_EXTRA_NUMS.map(
 
 export const GALLERY_IMAGES = [
   "/aset_gambar/meliviki24.jpeg",
+  "/aset_gambar/meliviki18.jpeg",
+  "/aset_gambar/meliviki1.jpeg",
   "/aset_gambar/meliviki5.jpeg",
   "/aset_gambar/meliviki20.jpeg",
   "/aset_gambar/meliviki4.jpeg",

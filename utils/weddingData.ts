@@ -39,7 +39,7 @@ export const WEDDING_DATA = {
     motherName: "Ibu Pristiwati",
     city: "Pulau Bintan",
     instagram: "Melianis19",
-    photo: "/aset_gambar/meliviki18.jpeg",
+    photo: "/aset_gambar/mempelai-bride.jpeg",
   },
 
   // Data Mempelai Pria
@@ -51,7 +51,7 @@ export const WEDDING_DATA = {
     motherName: "Ibu Sapinah",
     city: "Pulau Bintan",
     instagram: "aacok_",
-    photo: "/aset_gambar/meliviki1.jpeg",
+    photo: "/aset_gambar/mempelai-groom.jpeg",
   },
 
   // Jadwal Acara

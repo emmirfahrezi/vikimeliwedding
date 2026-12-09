@@ -97,7 +97,7 @@ export default function GroomBride() {
                     fill
                     sizes="(max-width: 430px) 62vw, 248px"
                     className="object-cover photo-fineart"
-                    style={{ objectPosition: "82% 42%" }}
+                    style={{ objectPosition: "50% 18%" }}
                   />
                 </div>
                 <div className="pt-3 px-1">
@@ -144,7 +144,7 @@ export default function GroomBride() {
                     fill
                     sizes="(max-width: 430px) 62vw, 248px"
                     className="object-cover photo-fineart"
-                    style={{ objectPosition: "66% 22%" }}
+                    style={{ objectPosition: "50% 18%" }}
                   />
                 </div>
                 <div className="pt-3 px-1">
@@ -169,6 +169,61 @@ export default function GroomBride() {
                   </div>
                 </div>
               </article>
+            </ScrollReveal>
+          </ParallaxDrift>
+
+          {/* Pas Foto Buku Nikah Editorial 3-Frame Triptych (Leaning Toward Each Other + Reaching Hands) */}
+          <ParallaxDrift speed={-10} className="w-full mt-7">
+            <ScrollReveal direction="up" delay={240}>
+              <div className="bg-[#fffdfa]/96 p-2.5 pb-3.5 rounded-2xl border border-[#efe9dc] shadow-[0_14px_34px_rgba(68,24,34,0.14)]">
+                {/* Side-by-side leaning poses (Meli on left looking right + Acok on right looking left!) */}
+                <div className="grid grid-cols-2 gap-2">
+                  <div className="relative aspect-[4/3] rounded-xl overflow-hidden bg-[#1a337a] ring-1 ring-[#e2dccf]">
+                    <Image
+                      src="/aset_gambar/mempelai-pose-bride.jpeg"
+                      alt={`Pose ${WEDDING_DATA.bride.nickname}`}
+                      fill
+                      loading="lazy"
+                      decoding="async"
+                      sizes="(max-width: 430px) 44vw, 185px"
+                      className="object-cover object-center photo-fineart"
+                    />
+                  </div>
+                  <div className="relative aspect-[4/3] rounded-xl overflow-hidden bg-[#1a337a] ring-1 ring-[#e2dccf]">
+                    <Image
+                      src="/aset_gambar/mempelai-pose-groom.jpeg"
+                      alt={`Pose ${WEDDING_DATA.groom.nickname}`}
+                      fill
+                      loading="lazy"
+                      decoding="async"
+                      sizes="(max-width: 430px) 44vw, 185px"
+                      className="object-cover object-center photo-fineart"
+                    />
+                  </div>
+                </div>
+
+                {/* Iconic Reaching Hands Strip */}
+                <div className="relative w-full aspect-[16/9] rounded-xl overflow-hidden bg-[#1a337a] ring-1 ring-[#e2dccf] mt-2">
+                  <Image
+                    src="/aset_gambar/mempelai-hands.jpeg"
+                    alt={`Genggaman ${WEDDING_DATA.coupleShort}`}
+                    fill
+                    loading="lazy"
+                    decoding="async"
+                    sizes="(max-width: 430px) 90vw, 380px"
+                    className="object-cover object-center photo-fineart"
+                  />
+                </div>
+
+                <div className="mt-3 flex items-center justify-between px-1">
+                  <span className="text-[9px] font-semibold tracking-[0.22em] uppercase text-[#667450]">
+                    {WEDDING_DATA.shortDate}
+                  </span>
+                  <span className="font-pinyon text-[24px] leading-none text-[#5e1827]">
+                    Bismillah Menuju Halal
+                  </span>
+                </div>
+              </div>
             </ScrollReveal>
           </ParallaxDrift>
         </div>
