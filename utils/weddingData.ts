@@ -182,6 +182,6 @@ export const WEDDING_DATA = {
     studioName: "Aksenraras & Subahgroup",
   },
 
-  // Musik Latar
-  musicSrc: "/aset_music/wedding-theme.mp3",
+  // Musik Latar (Kahitna - Sampai Nanti)
+  musicSrc: "/aset_music/kahitna-sampai-nanti.mp3",
 };
