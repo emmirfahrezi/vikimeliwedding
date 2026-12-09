@@ -18,7 +18,7 @@ interface StoryChapter {
 // Exact per-photo focal framing so faces are always centered cleanly (never cut off!)
 const PHOTO_POSITIONS: Record<string, string> = {
   "/aset_gambar/story-awal-1.jpeg": "50% 42%",
-  "/aset_gambar/story-awal-2.jpeg": "50% 84%",
+  "/aset_gambar/story-awal-2.jpeg": "50% 44%",
   "/aset_gambar/story-awal-3.jpeg": "50% 62%",
   "/aset_gambar/story-pacaran-3.jpeg": "50% 88%",
   "/aset_gambar/story-pacaran-2.jpeg": "50% 48%",
@@ -72,6 +72,7 @@ function StoryCard({
               src={currentSrc}
               alt={`${story.title} (${idx + 1}/${total})`}
               fill
+              unoptimized
               loading="lazy"
               decoding="async"
               sizes="(max-width: 430px) 80vw, 330px"
