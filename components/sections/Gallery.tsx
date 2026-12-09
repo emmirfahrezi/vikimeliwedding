@@ -5,9 +5,14 @@ import Image from "next/image";
 import ScrollReveal, { ParallaxDrift } from "../ui/ScrollReveal";
 import { SectionEyebrow } from "../ui/VintageOrnaments";
 
-const EXTRA_WA_PHOTOS = Array.from(
-  { length: 51 },
-  (_, i) => `/aset_gambar/meliviki${25 + i}.jpeg`
+const REMAINING_EXTRA_NUMS = [
+  25, 26, 28, 29, 30, 31, 32, 33, 34, 36, 37, 39, 40, 41, 42, 43, 44, 45, 46,
+  47, 48, 49, 50, 51, 52, 53, 54, 55, 57, 59, 60, 61, 62, 63, 64, 67, 68, 69,
+  71, 72, 74, 75,
+];
+
+const EXTRA_WA_PHOTOS = REMAINING_EXTRA_NUMS.map(
+  (n) => `/aset_gambar/meliviki${n}.jpeg`
 );
 
 export const GALLERY_IMAGES = [
@@ -18,7 +23,6 @@ export const GALLERY_IMAGES = [
   "/aset_gambar/meliviki2.jpeg",
   "/aset_gambar/meliviki7.jpeg",
   "/aset_gambar/meliviki3.jpeg",
-  "/aset_gambar/meliviki14.jpeg",
   "/aset_gambar/meliviki9.jpeg",
   "/aset_gambar/meliviki17.jpeg",
   "/aset_gambar/meliviki12.jpeg",
