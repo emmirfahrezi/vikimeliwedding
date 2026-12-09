@@ -11,13 +11,13 @@ import { WEDDING_DATA } from "../../utils/weddingData";
 export default function GroomBride() {
   return (
     <>
-      {/* SECTION 2A: MEMPELAI TYPOGRAPHY — SOFT POWDER-BLUE SILK MIST */}
+      {/* SECTION 2A: MEMPELAI TYPOGRAPHY — SOFT POWDER-BLUE SILK MIST FADING INTO LAKE COMO */}
       <section
         id="mempelai"
         className="relative min-h-[84dvh] flex flex-col items-center justify-center px-6 py-24 text-center overflow-hidden"
         style={{
           background:
-            "linear-gradient(180deg, #eaf2fa 0%, #dceaf8 48%, #e8f1fb 88%, #f3f7fc 100%)",
+            "linear-gradient(180deg, #eaf2fa 0%, #dceaf8 45%, rgba(232,241,251,0.72) 78%, rgba(232,241,251,0) 100%)",
         }}
       >
         <div
@@ -71,57 +71,15 @@ export default function GroomBride() {
         </ParallaxDrift>
       </section>
 
-      {/* SECTION 2B: AESTHETIC STAGGERED POLAROID CARDS — AIRY ICE-PEARL CANVAS */}
+      {/* SECTION 2B: AESTHETIC STAGGERED POLAROID CARDS OVER LIVE LAKE COMO WATERCOLOR BACKDROP */}
       <section
         id="profil"
-        className="relative min-h-[90dvh] flex flex-col justify-center px-5 py-20 overflow-hidden"
+        className="relative min-h-[92dvh] flex flex-col justify-center px-5 py-24 overflow-visible"
         style={{
           background:
-            "linear-gradient(180deg, #f3f7fc 0%, #f7f9fd 60%, #edf4fb 100%)",
+            "linear-gradient(180deg, rgba(235,244,253,0) 0%, rgba(235,244,253,0.06) 50%, rgba(27,48,71,0.18) 100%)",
         }}
       >
-        <div className="absolute inset-0 fine-paper-grain opacity-50 pointer-events-none" />
-        {/* Edge-Anchored Watercolor Botanicals (stems tucked off page edges, never floating!) */}
-        <ParallaxDrift
-          speed={18}
-          className="absolute pointer-events-none select-none z-0"
-          style={{ right: "-54px", top: "6px", width: "190px", opacity: 0.58 }}
-        >
-          <div
-            className="animate-wisteria-sway"
-            style={{ transformOrigin: "right center" }}
-          >
-            <Image
-              src="/aset_gambar/floral-delphinium.webp"
-              alt=""
-              width={480}
-              height={600}
-              className="w-full h-auto object-contain"
-              style={{ transform: "rotate(-32deg)" }}
-            />
-          </div>
-        </ParallaxDrift>
-
-        <ParallaxDrift
-          speed={-18}
-          className="absolute pointer-events-none select-none z-0"
-          style={{ left: "-58px", bottom: "8px", width: "200px", opacity: 0.55 }}
-        >
-          <div
-            className="animate-hydrangea-alt"
-            style={{ transformOrigin: "left center" }}
-          >
-            <Image
-              src="/aset_gambar/floral-agapanthus.webp"
-              alt=""
-              width={480}
-              height={600}
-              className="w-full h-auto object-contain"
-              style={{ transform: "scaleX(-1) rotate(-14deg)" }}
-            />
-          </div>
-        </ParallaxDrift>
-
         <div className="relative z-10 w-full flex flex-col">
           {/* Upper-Left Bride Polaroid Card */}
           <ParallaxDrift speed={-18} className="w-[63%] max-w-[248px] self-start">
