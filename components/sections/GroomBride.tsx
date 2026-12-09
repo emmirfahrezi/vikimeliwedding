@@ -172,58 +172,96 @@ export default function GroomBride() {
             </ScrollReveal>
           </ParallaxDrift>
 
-          {/* Pas Foto Buku Nikah Editorial 3-Frame Triptych (Leaning Toward Each Other + Reaching Hands) */}
-          <ParallaxDrift speed={-10} className="w-full mt-7">
-            <ScrollReveal direction="up" delay={240}>
-              <div className="bg-[#fffdfa]/96 p-2.5 pb-3.5 rounded-2xl border border-[#efe9dc] shadow-[0_14px_34px_rgba(68,24,34,0.14)]">
-                {/* Side-by-side leaning poses (Meli on left looking right + Acok on right looking left!) */}
-                <div className="grid grid-cols-2 gap-2">
-                  <div className="relative aspect-[4/3] rounded-xl overflow-hidden bg-[#1a337a] ring-1 ring-[#e2dccf]">
-                    <Image
-                      src="/aset_gambar/mempelai-pose-bride.jpeg"
-                      alt={`Pose ${WEDDING_DATA.bride.nickname}`}
-                      fill
-                      loading="lazy"
-                      decoding="async"
-                      sizes="(max-width: 430px) 44vw, 185px"
-                      className="object-cover object-center photo-fineart"
-                    />
-                  </div>
-                  <div className="relative aspect-[4/3] rounded-xl overflow-hidden bg-[#1a337a] ring-1 ring-[#e2dccf]">
-                    <Image
-                      src="/aset_gambar/mempelai-pose-groom.jpeg"
-                      alt={`Pose ${WEDDING_DATA.groom.nickname}`}
-                      fill
-                      loading="lazy"
-                      decoding="async"
-                      sizes="(max-width: 430px) 44vw, 185px"
-                      className="object-cover object-center photo-fineart"
-                    />
-                  </div>
+          {/* Individual Staggered Polaroid Story Sequence (Separated — Native 3:2 Proportions) */}
+          {/* Card 3: Meli Leaning Pose (Left-Aligned Polaroid) */}
+          <ParallaxDrift
+            speed={-14}
+            className="w-[80%] max-w-[305px] self-start mt-8"
+          >
+            <ScrollReveal direction="left" delay={140}>
+              <article className="relative bg-[#fffdfa]/97 p-2.5 pb-3.5 rounded-xl border border-[#efe9dc] shadow-[0_12px_28px_rgba(68,24,34,0.14)] -rotate-[1.8deg] hover:rotate-0 transition-transform duration-300">
+                <span
+                  aria-hidden="true"
+                  className="absolute -top-2.5 left-1/2 -translate-x-1/2 w-14 h-4 rounded-sm bg-[#e6ecdb]/88 border border-white/90 rotate-[1.5deg] pointer-events-none"
+                />
+                <div className="relative w-full aspect-[3/2] rounded-lg overflow-hidden bg-[#1a337a] ring-1 ring-[#e2dccf]">
+                  <Image
+                    src="/aset_gambar/mempelai-pose-bride.jpeg"
+                    alt={`Pose ${WEDDING_DATA.bride.nickname}`}
+                    fill
+                    loading="lazy"
+                    decoding="async"
+                    sizes="(max-width: 430px) 78vw, 305px"
+                    className="object-cover object-center photo-fineart"
+                  />
                 </div>
+                <p className="mt-2.5 px-1 font-cormorant italic text-[14px] text-[#5e1827] text-left">
+                  Menatap langkah yang sama...
+                </p>
+              </article>
+            </ScrollReveal>
+          </ParallaxDrift>
 
-                {/* Iconic Reaching Hands Strip */}
-                <div className="relative w-full aspect-[16/9] rounded-xl overflow-hidden bg-[#1a337a] ring-1 ring-[#e2dccf] mt-2">
+          {/* Card 4: Acok Leaning Pose (Right-Aligned Polaroid) */}
+          <ParallaxDrift
+            speed={14}
+            className="w-[80%] max-w-[305px] self-end mt-5"
+          >
+            <ScrollReveal direction="right" delay={180}>
+              <article className="relative bg-[#fffdfa]/97 p-2.5 pb-3.5 rounded-xl border border-[#efe9dc] shadow-[0_12px_28px_rgba(68,24,34,0.14)] rotate-[1.8deg] hover:rotate-0 transition-transform duration-300">
+                <span
+                  aria-hidden="true"
+                  className="absolute -top-2.5 left-1/2 -translate-x-1/2 w-14 h-4 rounded-sm bg-[#f2e2e5]/88 border border-white/90 -rotate-[2deg] pointer-events-none"
+                />
+                <div className="relative w-full aspect-[3/2] rounded-lg overflow-hidden bg-[#1a337a] ring-1 ring-[#e2dccf]">
+                  <Image
+                    src="/aset_gambar/mempelai-pose-groom.jpeg"
+                    alt={`Pose ${WEDDING_DATA.groom.nickname}`}
+                    fill
+                    loading="lazy"
+                    decoding="async"
+                    sizes="(max-width: 430px) 78vw, 305px"
+                    className="object-cover object-center photo-fineart"
+                  />
+                </div>
+                <p className="mt-2.5 px-1 font-cormorant italic text-[14px] text-[#4b5838] text-right">
+                  ...menuju masa depan bersamamu
+                </p>
+              </article>
+            </ScrollReveal>
+          </ParallaxDrift>
+
+          {/* Card 5: Reaching Hands (Centered Wide Polaroid Finale) */}
+          <ParallaxDrift
+            speed={-10}
+            className="w-[90%] max-w-[350px] self-center mt-6"
+          >
+            <ScrollReveal direction="zoom" delay={220}>
+              <article className="relative bg-[#fffdfa]/97 p-2.5 pb-4 rounded-xl border border-[#efe9dc] shadow-[0_14px_32px_rgba(68,24,34,0.15)] -rotate-[0.7deg] hover:rotate-0 transition-transform duration-300">
+                <span
+                  aria-hidden="true"
+                  className="absolute -top-2.5 left-1/2 -translate-x-1/2 w-16 h-4 rounded-sm bg-[#e6ecdb]/88 border border-white/90 rotate-[1deg] pointer-events-none"
+                />
+                <div className="relative w-full aspect-[3/2] rounded-lg overflow-hidden bg-[#1a337a] ring-1 ring-[#e2dccf]">
                   <Image
                     src="/aset_gambar/mempelai-hands.jpeg"
                     alt={`Genggaman ${WEDDING_DATA.coupleShort}`}
                     fill
                     loading="lazy"
                     decoding="async"
-                    sizes="(max-width: 430px) 90vw, 380px"
+                    sizes="(max-width: 430px) 88vw, 350px"
                     className="object-cover object-center photo-fineart"
                   />
                 </div>
-
                 <div className="mt-3 flex items-center justify-between px-1">
                   <span className="text-[9px] font-semibold tracking-[0.22em] uppercase text-[#667450]">
                     {WEDDING_DATA.shortDate}
                   </span>
-                  <span className="font-pinyon text-[24px] leading-none text-[#5e1827]">
+                  <span className="font-pinyon text-[26px] leading-none text-[#5e1827]">
                     Bismillah Menuju Halal
                   </span>
                 </div>
-              </div>
+              </article>
             </ScrollReveal>
           </ParallaxDrift>
         </div>
