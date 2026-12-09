@@ -47,9 +47,8 @@ export default function GroomBride() {
             <h2 className="font-cormorant text-[34px] leading-[1.12] tracking-[0.06em] uppercase text-[#5c1826] font-normal text-halo">
               {WEDDING_DATA.bride.fullName}
             </h2>
-            <p className="mt-2.5 text-[12px] leading-relaxed text-[#4f5940] text-halo max-w-[295px] mx-auto">
-              {WEDDING_DATA.bride.childOrder} {WEDDING_DATA.bride.fatherName} &amp;{" "}
-              {WEDDING_DATA.bride.motherName}
+            <p className="mt-2.5 text-[12px] leading-relaxed text-[#4f5940] text-halo max-w-[300px] mx-auto">
+              {WEDDING_DATA.bride.parentsLabel}
             </p>
           </ScrollReveal>
 

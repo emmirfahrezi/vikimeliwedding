@@ -34,9 +34,11 @@ export const WEDDING_DATA = {
   bride: {
     nickname: "Meli",
     fullName: "Meliani Sukma",
-    childOrder: "Putri Pertama dari pasangan",
-    fatherName: "Bapak Jamaludin, Bapak Saiful",
+    childOrder: "Putri Pertama dari",
+    fatherName: "Bapak Jamaludin, anak dari Bapak Saiful",
     motherName: "Ibu Pristiwati",
+    parentsLabel:
+      "Putri Pertama dari Bapak Jamaludin, anak dari Bapak Saiful dan Ibu Pristiwati",
     city: "Pulau Bintan",
     instagram: "Melianis19",
     photo: "/aset_gambar/mempelai-bride.jpeg",
