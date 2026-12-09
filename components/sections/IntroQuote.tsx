@@ -18,7 +18,7 @@ export default function IntroQuote({
       {/* SECTION 1A: PEMBUKA / HERO OPENING */}
       <section
         id="pembuka"
-        className="relative min-h-[100dvh] flex flex-col items-center justify-between px-6 pt-28 pb-32 text-center"
+        className="relative min-h-[100dvh] flex flex-col items-center justify-between px-6 pt-36 pb-32 text-center"
       >
         <ParallaxDrift
           speed={-16}

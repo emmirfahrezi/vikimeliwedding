@@ -20,8 +20,6 @@ export default function BackgroundVideo() {
   const bottomHydrangeaRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-
     let rafId: number | null = null;
     let cachedMaxScroll = Math.max(
       1,
