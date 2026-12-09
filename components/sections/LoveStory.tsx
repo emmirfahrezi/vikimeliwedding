@@ -15,6 +15,26 @@ interface StoryChapter {
   images?: string[];
 }
 
+// Exact per-photo focal framing so faces are always centered cleanly (never cut off!)
+const PHOTO_POSITIONS: Record<string, string> = {
+  "/aset_gambar/story-awal-1.jpeg": "50% 42%",
+  "/aset_gambar/story-awal-2.jpeg": "50% 84%",
+  "/aset_gambar/story-awal-3.jpeg": "50% 62%",
+  "/aset_gambar/story-pacaran-3.jpeg": "50% 88%",
+  "/aset_gambar/story-pacaran-2.jpeg": "50% 48%",
+  "/aset_gambar/story-pacaran-1.jpeg": "50% 50%",
+  "/aset_gambar/story-lamaran-4.jpeg": "50% 30%",
+  "/aset_gambar/story-lamaran-1.jpeg": "50% 45%",
+  "/aset_gambar/story-lamaran-2.jpeg": "50% 45%",
+  "/aset_gambar/story-lamaran-6.jpeg": "50% 30%",
+  "/aset_gambar/story-lamaran-5.jpeg": "50% 38%",
+  "/aset_gambar/story-lamaran-3.jpeg": "50% 64%",
+  "/aset_gambar/meliviki23.jpeg": "50% 64%",
+  "/aset_gambar/meliviki11.jpeg": "50% 68%",
+  "/aset_gambar/meliviki15.jpeg": "50% 66%",
+  "/aset_gambar/meliviki6.jpeg": "50% 70%",
+};
+
 function StoryCard({
   story,
   isRight,
@@ -31,6 +51,8 @@ function StoryCard({
 
   const goPrev = () => setIdx((prev) => (prev - 1 + total) % total);
   const goNext = () => setIdx((prev) => (prev + 1) % total);
+  const currentSrc = photos[idx];
+  const objectPosition = PHOTO_POSITIONS[currentSrc] || "50% 50%";
 
   return (
     <ParallaxDrift
@@ -44,17 +66,17 @@ function StoryCard({
           }`}
         >
           {/* Multi-Photo Chapter Frame (renders only active slide for low-end mobile performance) */}
-          <div className="relative w-full aspect-[4/3] rounded-xl overflow-hidden mb-3.5 bg-[#ebe6dc] ring-1 ring-white/90 shadow-xs">
+          <div className="relative w-full aspect-[5/4] rounded-xl overflow-hidden mb-3.5 bg-[#ebe6dc] ring-1 ring-white/90 shadow-xs">
             <Image
-              key={photos[idx]}
-              src={photos[idx]}
+              key={currentSrc}
+              src={currentSrc}
               alt={`${story.title} (${idx + 1}/${total})`}
               fill
               loading="lazy"
               decoding="async"
               sizes="(max-width: 430px) 80vw, 330px"
               className="object-cover photo-fineart"
-              style={{ objectPosition: "50% 24%" }}
+              style={{ objectPosition }}
             />
 
             {/* Top Chapter Badge */}
