@@ -15,6 +15,28 @@ const EXTRA_WA_PHOTOS = REMAINING_EXTRA_NUMS.map(
   (n) => `/aset_gambar/meliviki${n}.jpeg`
 );
 
+export const LANDSCAPE_GALLERY_SET = new Set<string>([
+  "/aset_gambar/meliviki1.jpeg",
+  "/aset_gambar/meliviki8.jpeg",
+  "/aset_gambar/meliviki10.jpeg",
+  "/aset_gambar/meliviki12.jpeg",
+  "/aset_gambar/meliviki25.jpeg",
+  "/aset_gambar/meliviki28.jpeg",
+  "/aset_gambar/meliviki34.jpeg",
+  "/aset_gambar/meliviki36.jpeg",
+  "/aset_gambar/meliviki39.jpeg",
+  "/aset_gambar/meliviki44.jpeg",
+  "/aset_gambar/meliviki45.jpeg",
+  "/aset_gambar/meliviki53.jpeg",
+  "/aset_gambar/meliviki55.jpeg",
+  "/aset_gambar/meliviki59.jpeg",
+  "/aset_gambar/meliviki63.jpeg",
+]);
+
+export function isLandscapeGalleryPhoto(src: string): boolean {
+  return LANDSCAPE_GALLERY_SET.has(src);
+}
+
 export const GALLERY_IMAGES = [
   "/aset_gambar/meliviki24.jpeg",
   "/aset_gambar/meliviki18.jpeg",
@@ -55,8 +77,10 @@ export default function Gallery({ setSelectedImage }: GalleryProps) {
     if (trackRef.current) {
       const card = trackRef.current.children[wrapped] as HTMLElement | undefined;
       if (card) {
+        const targetLeft =
+          card.offsetLeft - (trackRef.current.clientWidth - card.clientWidth) / 2;
         trackRef.current.scrollTo({
-          left: card.offsetLeft - 24,
+          left: Math.max(0, targetLeft),
           behavior: "smooth",
         });
       }
@@ -66,11 +90,19 @@ export default function Gallery({ setSelectedImage }: GalleryProps) {
   const handleScroll = () => {
     const el = trackRef.current;
     if (!el) return;
-    const cardWidth = el.clientWidth * 0.74;
-    if (cardWidth > 0) {
-      const next = Math.round(el.scrollLeft / cardWidth);
-      setActiveIdx(Math.max(0, Math.min(total - 1, next)));
+    const center = el.scrollLeft + el.clientWidth / 2;
+    let closest = 0;
+    let minDist = Infinity;
+    for (let i = 0; i < el.children.length; i++) {
+      const child = el.children[i] as HTMLElement;
+      const childCenter = child.offsetLeft + child.clientWidth / 2;
+      const dist = Math.abs(center - childCenter);
+      if (dist < minDist) {
+        minDist = dist;
+        closest = i;
+      }
     }
+    setActiveIdx(closest);
   };
 
   const progressPct = ((activeIdx + 1) / total) * 100;
@@ -154,7 +186,7 @@ export default function Gallery({ setSelectedImage }: GalleryProps) {
         </div>
       </ScrollReveal>
 
-      {/* MODE 1: HORIZONTAL SWIPEABLE PEEK CAROUSEL */}
+      {/* MODE 1: ORIENTATION-AWARE HORIZONTAL SWIPEABLE CAROUSEL */}
       {viewMode === "slide" ? (
         <ParallaxDrift speed={-10} className="relative z-10 w-full">
           {/* Floating Left Arrow */}
@@ -201,36 +233,49 @@ export default function Gallery({ setSelectedImage }: GalleryProps) {
             </svg>
           </button>
 
-          {/* Swipeable Horizontal Carousel Track */}
+          {/* Swipeable Carousel: Landscape stays horizontal (3:2), Portrait stays vertical (3:4)! */}
           <div
             ref={trackRef}
             onScroll={handleScroll}
-            className="flex gap-3.5 px-6 overflow-x-auto snap-x snap-mandatory no-scrollbar pb-2"
+            className="flex items-center gap-3.5 px-6 overflow-x-auto snap-x snap-mandatory no-scrollbar pb-2"
           >
-            {GALLERY_IMAGES.map((src, idx) => (
-              <button
-                key={src}
-                type="button"
-                onClick={() => setSelectedImage(idx)}
-                className="group relative flex-shrink-0 w-[72%] snap-center rounded-2xl p-2 bg-[#fffdfa]/96 border border-[#f2ece1] shadow-[0_10px_24px_rgba(58,20,28,0.14)] cursor-pointer focus:outline-none"
-              >
-                <div className="relative w-full aspect-[3/4] rounded-xl overflow-hidden bg-[#ebe6dc]">
-                  <Image
-                    src={src}
-                    alt={`Galeri Momen ${idx + 1}`}
-                    fill
-                    unoptimized
-                    loading={idx < 2 ? "eager" : "lazy"}
-                    decoding="async"
-                    sizes="(max-width: 430px) 72vw, 310px"
-                    className="object-cover object-center photo-fineart"
-                  />
-                  <span className="absolute bottom-2.5 right-2.5 px-2.5 py-0.5 rounded-full bg-[#fdfbf7]/94 text-[9.5px] font-semibold tracking-[0.16em] text-[#5c1826]">
-                    {pad2(idx + 1)} / {pad2(total)}
-                  </span>
-                </div>
-              </button>
-            ))}
+            {GALLERY_IMAGES.map((src, idx) => {
+              const isLandscape = isLandscapeGalleryPhoto(src);
+              return (
+                <button
+                  key={src}
+                  type="button"
+                  onClick={() => setSelectedImage(idx)}
+                  className={`group relative flex-shrink-0 snap-center rounded-2xl p-2 bg-[#fffdfa]/96 border border-[#f2ece1] shadow-[0_10px_24px_rgba(58,20,28,0.14)] cursor-pointer focus:outline-none ${
+                    isLandscape ? "w-[86%]" : "w-[72%]"
+                  }`}
+                >
+                  <div
+                    className={`relative w-full rounded-xl overflow-hidden bg-[#ebe6dc] ${
+                      isLandscape ? "aspect-[3/2]" : "aspect-[3/4]"
+                    }`}
+                  >
+                    <Image
+                      src={src}
+                      alt={`Galeri Momen ${idx + 1}`}
+                      fill
+                      unoptimized
+                      loading={idx < 2 ? "eager" : "lazy"}
+                      decoding="async"
+                      sizes={
+                        isLandscape
+                          ? "(max-width: 430px) 86vw, 370px"
+                          : "(max-width: 430px) 72vw, 310px"
+                      }
+                      className="object-cover object-center photo-fineart"
+                    />
+                    <span className="absolute bottom-2.5 right-2.5 px-2.5 py-0.5 rounded-full bg-[#fdfbf7]/94 text-[9.5px] font-semibold tracking-[0.16em] text-[#5c1826]">
+                      {pad2(idx + 1)} / {pad2(total)}
+                    </span>
+                  </div>
+                </button>
+              );
+            })}
           </div>
 
           {/* Sleek Editorial Progress Indicator & Counter */}
@@ -250,23 +295,23 @@ export default function Gallery({ setSelectedImage }: GalleryProps) {
           </div>
         </ParallaxDrift>
       ) : (
-        /* MODE 2: EDITORIAL BENTO 2-COLUMN GRID WITH PROGRESSIVE LOADING */
+        /* MODE 2: ORIENTATION-AWARE DENSE BENTO GRID (Landscape = full 2-col 3:2, Portrait = 1-col 3:4!) */
         <div className="relative z-10 px-4 animate-fadeIn">
-          <div className="grid grid-cols-2 gap-2.5">
+          <div className="grid grid-cols-2 grid-flow-dense gap-2.5">
             {visibleGridImages.map((src, idx) => {
-              const isHero = idx % 5 === 0;
+              const isLandscape = isLandscapeGalleryPhoto(src);
               return (
                 <button
                   key={src}
                   type="button"
                   onClick={() => setSelectedImage(idx)}
                   className={`group relative rounded-2xl p-1.5 bg-[#fffdfa]/96 border border-[#f2ece1] shadow-[0_8px_20px_rgba(58,20,28,0.12)] cursor-pointer focus:outline-none ${
-                    isHero ? "col-span-2" : "col-span-1"
+                    isLandscape ? "col-span-2" : "col-span-1"
                   }`}
                 >
                   <div
                     className={`relative w-full rounded-xl overflow-hidden bg-[#ebe6dc] ${
-                      isHero ? "aspect-[16/11]" : "aspect-[3/4]"
+                      isLandscape ? "aspect-[3/2]" : "aspect-[3/4]"
                     }`}
                   >
                     <Image
@@ -277,7 +322,7 @@ export default function Gallery({ setSelectedImage }: GalleryProps) {
                       loading={idx < 4 ? "eager" : "lazy"}
                       decoding="async"
                       sizes={
-                        isHero
+                        isLandscape
                           ? "(max-width: 430px) 92vw, 395px"
                           : "(max-width: 430px) 45vw, 195px"
                       }
@@ -292,7 +337,7 @@ export default function Gallery({ setSelectedImage }: GalleryProps) {
             })}
           </div>
 
-          {/* Progressive Load More / Collapse Controls (keeps mobile RAM low!) */}
+          {/* Progressive Load More / Collapse Controls */}
           <div className="mt-5 flex flex-wrap items-center justify-center gap-2.5">
             {gridLimit < total ? (
               <>

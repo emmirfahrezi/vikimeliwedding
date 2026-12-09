@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { WEDDING_DATA } from "../../utils/weddingData";
+import { isLandscapeGalleryPhoto } from "../sections/Gallery";
 
 interface LightboxModalProps {
   selectedImage: number | null;
@@ -118,24 +119,38 @@ export default function LightboxModal({
             transform: `translate3d(calc(-100% + ${touchDelta}px), 0, 0)`,
           }}
         >
-          {[prevIndex, currentIndex, nextIndex].map((idx, slot) => (
-            <div
-              key={`${slot}-${idx}`}
-              className="relative w-full h-full flex-shrink-0 flex items-center justify-center p-4 sm:p-8"
-            >
-              <div className="relative w-full max-w-[380px] aspect-[3/4] rounded-2xl overflow-hidden border border-[#c4a975]/35 shadow-2xl bg-[#3d1720]">
-                <Image
-                  src={galleryImages[idx]}
-                  alt={`Galeri Momen ${idx + 1}`}
-                  fill
-                  unoptimized
-                  priority={slot === 1}
-                  sizes="(max-width: 430px) 92vw, 380px"
-                  className="object-cover"
-                />
+          {[prevIndex, currentIndex, nextIndex].map((idx, slot) => {
+            const src = galleryImages[idx];
+            const isLandscape = isLandscapeGalleryPhoto(src);
+            return (
+              <div
+                key={`${slot}-${idx}`}
+                className="relative w-full h-full flex-shrink-0 flex items-center justify-center p-4 sm:p-8"
+              >
+                <div
+                  className={`relative w-full rounded-2xl overflow-hidden border border-[#c4a975]/35 shadow-2xl bg-[#3d1720] ${
+                    isLandscape
+                      ? "max-w-[540px] aspect-[3/2]"
+                      : "max-w-[380px] aspect-[3/4]"
+                  }`}
+                >
+                  <Image
+                    src={src}
+                    alt={`Galeri Momen ${idx + 1}`}
+                    fill
+                    unoptimized
+                    priority={slot === 1}
+                    sizes={
+                      isLandscape
+                        ? "(max-width: 540px) 92vw, 540px"
+                        : "(max-width: 430px) 92vw, 380px"
+                    }
+                    className="object-cover"
+                  />
+                </div>
               </div>
-            </div>
-          ))}
+            );
+          })}
         </div>
 
         {/* Left / Right Arrows */}
