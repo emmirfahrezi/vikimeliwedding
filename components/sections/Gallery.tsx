@@ -8,7 +8,7 @@ import { SectionEyebrow } from "../ui/VintageOrnaments";
 const REMAINING_EXTRA_NUMS = [
   25, 26, 28, 29, 30, 31, 32, 33, 34, 36, 37, 39, 40, 41, 42, 44, 45, 46,
   47, 48, 49, 50, 51, 52, 53, 54, 55, 57, 59, 60, 61, 62, 63, 64, 67, 68, 69,
-  71, 72, 74, 75,
+  71, 72, 74, 75, 76, 77, 78, 79,
 ];
 
 const EXTRA_WA_PHOTOS = REMAINING_EXTRA_NUMS.map(
