@@ -20,7 +20,7 @@ export const WEDDING_DATA = {
     details:
       "Undangan Pernikahan Meliani Sukma (Meli) & Vicky Delfian (Acok). Kehadiran dan doa restu Bapak/Ibu/Saudara/i merupakan kehormatan bagi kami.",
     location:
-      "Jl. Tanjung Uban, RT 02 / RW 01, No. 20 Gang Asoka, Sri Bintan, Teluk Sebong, Pulau Bintan",
+      "Jln. Lama Tanjung Uban Tanjung Pinang, Desa Sri Bintan, Kecamatan Teluk Sebong, Kabupaten Bintan, Kampung Krabat, RT 02 / RW 01, No. 20 Gang Asoka",
     datesUtc: "20261226T020000Z/20261226T100000Z",
   },
 
@@ -65,7 +65,7 @@ export const WEDDING_DATA = {
       time: "09.00 WIB – Selesai",
       venue: "Kediaman Mempelai Wanita",
       address:
-        "Jl. Tanjung Uban, RT 02 / RW 01, No. 20 Gang Asoka, Sri Bintan, Teluk Sebong, Pulau Bintan",
+        "Jln. Lama Tanjung Uban Tanjung Pinang, Desa Sri Bintan, Kecamatan Teluk Sebong, Kabupaten Bintan, Kampung Krabat, RT 02 / RW 01, No. 20 Gang Asoka",
       mapsUrl: "https://www.google.com/maps?q=1.119611,104.437889",
     },
     resepsi: {
@@ -75,14 +75,14 @@ export const WEDDING_DATA = {
       time: "13.00 WIB – Selesai",
       venue: "Kediaman Mempelai Wanita",
       address:
-        "Jl. Tanjung Uban, RT 02 / RW 01, No. 20 Gang Asoka, Sri Bintan, Teluk Sebong, Pulau Bintan",
+        "Jln. Lama Tanjung Uban Tanjung Pinang, Desa Sri Bintan, Kecamatan Teluk Sebong, Kabupaten Bintan, Kampung Krabat, RT 02 / RW 01, No. 20 Gang Asoka",
       mapsUrl: "https://www.google.com/maps?q=1.119611,104.437889",
     },
     mapsEmbedUrl:
       "https://www.google.com/maps?q=1.119611,104.437889&hl=id&z=16&output=embed",
     primaryVenueTitle: "Kediaman Mempelai Wanita",
     primaryLocationLabel:
-      "Jl. Tanjung Uban, RT 02 / RW 01, No. 20 Gang Asoka, Sri Bintan, Teluk Sebong, Pulau Bintan",
+      "Jln. Lama Tanjung Uban Tanjung Pinang, Desa Sri Bintan, Kecamatan Teluk Sebong, Kabupaten Bintan, Kampung Krabat, RT 02 / RW 01, No. 20 Gang Asoka",
     primaryMapsUrl: "https://www.google.com/maps?q=1.119611,104.437889",
   },
 
@@ -176,7 +176,7 @@ export const WEDDING_DATA = {
       recipientName: "Meliani Sukma (Meli) & Vicky Delfian (Acok)",
       phone: "",
       address:
-        "Jl. Tanjung Uban, RT 02 / RW 01, No. 20 Gang Asoka, Sri Bintan, Teluk Sebong, Pulau Bintan",
+        "Jln. Lama Tanjung Uban Tanjung Pinang, Desa Sri Bintan, Kecamatan Teluk Sebong, Kabupaten Bintan, Kampung Krabat, RT 02 / RW 01, No. 20 Gang Asoka",
     },
   },
 
